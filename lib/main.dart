@@ -39,7 +39,7 @@ class MyApp extends StatelessWidget {
         buildWhen: (previous, current) => previous.language != current.language,
         builder: (context, state) {
           return MaterialApp(
-            title: 'Hidden Word',
+            title: 'Game Vault',
             debugShowCheckedModeBanner: false,
             theme: AppTheme.darkTheme,
             locale: Locale(state.language),

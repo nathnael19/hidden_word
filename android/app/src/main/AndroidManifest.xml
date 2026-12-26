@@ -5,7 +5,7 @@
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <uses-permission android:name="android.permission.CAMERA" />
     <application
-        android:label="hidden_word"
+        android:label="Game Vault"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
