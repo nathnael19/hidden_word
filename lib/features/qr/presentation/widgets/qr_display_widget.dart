@@ -55,29 +55,14 @@ class _QrDisplayWidgetState extends State<QrDisplayWidget>
       width: double.infinity,
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerHigh.withOpacity(0.5),
-        borderRadius: BorderRadius.circular(32),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(color: Colors.white.withOpacity(0.05)),
       ),
       clipBehavior: Clip.antiAlias,
-      child: Stack(
-        children: [
-          // Subtle background glow
-          Positioned(
-            right: -30,
-            bottom: -30,
-            child: Opacity(
-              opacity: 0.04,
-              child: Icon(
-                Icons.qr_code_2_rounded,
-                size: 200,
-                color: AppColors.primaryPink,
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(28),
-            child: Column(
-              children: [
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          children: [
                 // Header label
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -122,35 +107,35 @@ class _QrDisplayWidgetState extends State<QrDisplayWidget>
                     ),
                   ],
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 14),
 
                 // QR Code
                 AnimatedBuilder(
                   animation: _pulseAnimation,
                   builder: (_, child) => Container(
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(16),
                       boxShadow: [
                         BoxShadow(
                           color: AppColors.primaryPink.withOpacity(
                             _pulseAnimation.value * 0.15,
                           ),
-                          blurRadius: 30,
-                          spreadRadius: 5,
+                          blurRadius: 24,
+                          spreadRadius: 4,
                         ),
                       ],
                     ),
                     child: child,
                   ),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(16),
                     child: Container(
                       color: Colors.white,
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(12),
                       child: QrImageView(
                         data: qrData,
                         version: QrVersions.auto,
-                        size: 200,
+                        size: 160,
                         eyeStyle: const QrEyeStyle(
                           eyeShape: QrEyeShape.square,
                           color: Color(0xFF1A1A1A),
@@ -163,7 +148,7 @@ class _QrDisplayWidgetState extends State<QrDisplayWidget>
                     ),
                   ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 14),
 
                 // Divider
                 Row(
@@ -194,7 +179,7 @@ class _QrDisplayWidgetState extends State<QrDisplayWidget>
                     ),
                   ],
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 10),
 
                 // Room name fallback
                 FittedBox(
@@ -202,14 +187,14 @@ class _QrDisplayWidgetState extends State<QrDisplayWidget>
                   child: Text(
                     widget.roomName.isEmpty ? '—' : widget.roomName,
                     style: GoogleFonts.epilogue(
-                      fontSize: 20,
+                      fontSize: 16,
                       fontWeight: FontWeight.w900,
                       color: Colors.white,
-                      letterSpacing: 2,
+                      letterSpacing: 1.5,
                     ),
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 6),
                 Text(
                   'Show this code to players who want to join',
                   textAlign: TextAlign.center,
@@ -222,8 +207,6 @@ class _QrDisplayWidgetState extends State<QrDisplayWidget>
               ],
             ),
           ),
-        ],
-      ),
     );
   }
 }

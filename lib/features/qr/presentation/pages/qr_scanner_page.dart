@@ -25,6 +25,8 @@ class _QrScannerPageState extends State<QrScannerPage> {
     detectionSpeed: DetectionSpeed.normal,
     facing: CameraFacing.back,
     torchEnabled: false,
+    formats: const [BarcodeFormat.qrCode],
+    returnImage: false,
   );
 
   bool _scanned = false;
@@ -43,8 +45,15 @@ class _QrScannerPageState extends State<QrScannerPage> {
   Future<void> _onBarcodeDetected(BarcodeCapture capture) async {
     if (_scanned || _connecting) return;
 
-    final raw = capture.barcodes.firstOrNull?.rawValue;
-    if (raw == null || raw.isEmpty) return;
+    String? raw;
+    for (final barcode in capture.barcodes) {
+      final candidate = (barcode.rawValue ?? barcode.displayValue)?.trim();
+      if (candidate != null && candidate.isNotEmpty) {
+        raw = candidate;
+        break;
+      }
+    }
+    if (raw == null) return;
 
     final data = QrService.decode(raw);
     if (data == null) {
@@ -104,10 +113,53 @@ class _QrScannerPageState extends State<QrScannerPage> {
       body: Stack(
         children: [
           // Camera feed
-          MobileScanner(controller: _controller, onDetect: _onBarcodeDetected),
+          MobileScanner(
+            controller: _controller,
+            onDetect: _onBarcodeDetected,
+            onDetectError: (error, stackTrace) {
+              _showError('Scanner error: $error');
+            },
+            errorBuilder: (context, error, child) {
+              return Center(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 32),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.videocam_off_rounded,
+                        color: Colors.redAccent,
+                        size: 48,
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        'Camera unavailable',
+                        style: GoogleFonts.epilogue(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800,
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        error.errorDetails?.message ??
+                            'Please grant camera permission in settings to scan QR codes.',
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.manrope(
+                          fontSize: 13,
+                          color: Colors.white.withOpacity(0.6),
+                          height: 1.4,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
 
           // Darkened overlay with scan window cut-out
-          _ScanOverlay(),
+          IgnorePointer(child: _ScanOverlay()),
 
           // Top chrome
           SafeArea(

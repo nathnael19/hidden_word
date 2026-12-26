@@ -16,12 +16,13 @@ class RoomLobbyCubit extends Cubit<RoomLobbyState> {
   }
 
   void updateSpyCount(int count) {
-    emit(state.copyWith(spyCount: count));
+    emit(state.copyWith(spyCount: count < 1 ? 1 : count));
   }
 
   void toggleCategory(String category) {
     final updated = List<String>.from(state.selectedCategories);
     if (updated.contains(category)) {
+      if (updated.length <= 1) return;
       updated.remove(category);
     } else {
       updated.add(category);
@@ -31,5 +32,9 @@ class RoomLobbyCubit extends Cubit<RoomLobbyState> {
 
   void toggleTimer(bool value) {
     emit(state.copyWith(isTimerEnabled: value));
+  }
+
+  void updateDiscussionSeconds(int seconds) {
+    emit(state.copyWith(discussionSeconds: seconds));
   }
 }

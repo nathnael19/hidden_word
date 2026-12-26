@@ -8,12 +8,14 @@ class MissionBriefingCard extends StatelessWidget {
   final TextEditingController roomNameController;
   final MultiplayerState netState;
   final VoidCallback onStartHosting;
+  final VoidCallback? onStopHosting;
 
   const MissionBriefingCard({
     super.key,
     required this.roomNameController,
     required this.netState,
     required this.onStartHosting,
+    this.onStopHosting,
   });
 
   @override
@@ -27,17 +29,17 @@ class MissionBriefingCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerHigh.withOpacity(0.5),
-        borderRadius: BorderRadius.circular(32),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(color: Colors.white.withOpacity(0.05)),
       ),
       child: Column(
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             decoration: BoxDecoration(
               color: Colors.white.withOpacity(0.05),
               borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(32),
+                top: Radius.circular(20),
               ),
             ),
             child: Row(
@@ -61,7 +63,7 @@ class MissionBriefingCard extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -69,15 +71,19 @@ class MissionBriefingCard extends StatelessWidget {
                   l10n.roomIdentifier,
                   AppColors.primaryPink.withOpacity(0.5),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 8),
                 _buildTextField(
                   roomNameController,
                   canEdit,
                   AppColors.primaryPink.withOpacity(0.8),
                 ),
 
-                const SizedBox(height: 24),
+                const SizedBox(height: 14),
                 _buildHostingButton(canStartHosting, isAlreadyHosting, l10n),
+                if (isAlreadyHosting && onStopHosting != null) ...[
+                  const SizedBox(height: 10),
+                  _buildStopButton(),
+                ],
               ],
             ),
           ),
@@ -108,7 +114,7 @@ class MissionBriefingCard extends StatelessWidget {
       enabled: enabled,
       style: GoogleFonts.epilogue(
         color: Colors.white,
-        fontSize: 18,
+        fontSize: 16,
         fontWeight: FontWeight.w900,
       ),
       decoration: InputDecoration(
@@ -116,8 +122,8 @@ class MissionBriefingCard extends StatelessWidget {
         filled: true,
         fillColor: Colors.black.withOpacity(0.2),
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: 20,
-          vertical: 16,
+          horizontal: 16,
+          vertical: 12,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
@@ -138,7 +144,7 @@ class MissionBriefingCard extends StatelessWidget {
   ) {
     return SizedBox(
       width: double.infinity,
-      height: 54,
+      height: 46,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: canStartHosting
@@ -157,6 +163,32 @@ class MissionBriefingCard extends StatelessWidget {
               : l10n.initializeBroadcast,
           style: GoogleFonts.manrope(
             fontSize: 12,
+            fontWeight: FontWeight.w900,
+            letterSpacing: 1,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStopButton() {
+    return SizedBox(
+      width: double.infinity,
+      height: 42,
+      child: OutlinedButton.icon(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: Colors.redAccent.shade100,
+          side: BorderSide(color: Colors.redAccent.withOpacity(0.35)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
+        onPressed: onStopHosting,
+        icon: const Icon(Icons.stop_circle_outlined, size: 18),
+        label: Text(
+          'CLOSE ROOM',
+          style: GoogleFonts.manrope(
+            fontSize: 11,
             fontWeight: FontWeight.w900,
             letterSpacing: 1,
           ),
