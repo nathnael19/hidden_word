@@ -9,17 +9,6 @@ import 'package:hidden_word/features/multiplayer/presentation/cubit/multiplayer_
 import 'package:hidden_word/features/multiplayer/presentation/cubit/multiplayer_state.dart';
 import 'package:hidden_word/l10n/app_localizations.dart';
 
-bool _isLocalPlayerSpy(GameState state, MultiplayerState mp) {
-  if (state.spyPlayerNames.isEmpty) return false;
-  // In a multiplayer session, check using the local player's name.
-  if (mp.status == MultiplayerStatus.hosting ||
-      mp.status == MultiplayerStatus.connected) {
-    return state.spyPlayerNames.contains(mp.playerName);
-  }
-  // Single-player / offline — not in a multiplayer session.
-  return false;
-}
-
 class SecretRevealPage extends StatelessWidget {
   const SecretRevealPage({super.key});
 
@@ -38,8 +27,7 @@ class SecretRevealPage extends StatelessWidget {
           }
         },
         builder: (context, state) {
-          final isWaitingForHost =
-              !state.sessionActive || state.spyPlayerNames.isEmpty;
+          final isWaitingForHost = !state.sessionActive;
 
           if (isWaitingForHost) {
             return _buildWaitingForHostState(l10n);
@@ -51,41 +39,40 @@ class SecretRevealPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  const SizedBox(height: 40),
+                  const SizedBox(height: 16),
                   // Header: Player ID Label
                   Text(
                     l10n.playerIdLabel,
                     style: GoogleFonts.epilogue(
-                      fontSize: 12,
+                      fontSize: 11,
                       fontWeight: FontWeight.w600,
                       color: AppColors.gold,
                       letterSpacing: 2,
                     ),
                   ),
+                  const SizedBox(height: 10),
+                  // Boxed Title (two lines)
+                  _buildTwoLineTitle(l10n.secretWord),
                   const SizedBox(height: 16),
-                  // Boxed Title
-                  _BoxedText(text: l10n.secretWord),
-                  const SizedBox(height: 32),
                   // Subtitle Label with Line
                   _buildSubHeader(l10n),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 18),
                   // Central Reveal Card
                   _RevealCard(
                     isRevealed: state.isRevealed,
                     secretWord: state.secretWord,
-                    isSpy: _isLocalPlayerSpy(
-                      state,
-                      context.read<MultiplayerCubit>().state,
+                    isSpy: state.isSpyPlayer(
+                      context.watch<MultiplayerCubit>().state.playerName,
                     ),
                     onTap: () => context.read<GameCubit>().toggleReveal(),
                   ),
-                  const SizedBox(height: 48),
+                  const SizedBox(height: 22),
                   // Player Progress Dots
                   _buildProgressDots(
                     state.playersReadyCount,
                     state.totalPlayers,
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 8),
                   // Readiness Text
                   Text(
                     l10n.playerReadyStatus(
@@ -98,21 +85,21 @@ class SecretRevealPage extends StatelessWidget {
                       color: AppColors.onSurface.withOpacity(0.5),
                     ),
                   ),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 16),
                   // Crimson Bottom Action
                   _buildActionButton(context, state, l10n),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 10),
                   // Footer Text
                   Text(
                     l10n.dontShowSecret,
                     style: GoogleFonts.manrope(
                       fontSize: 10,
                       fontWeight: FontWeight.w500,
-                      color: AppColors.onSurface.withOpacity(0.2),
+                      color: AppColors.onSurface.withOpacity(0.25),
                       fontStyle: FontStyle.italic,
                     ),
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 12),
                 ],
               ),
             ),
@@ -152,6 +139,24 @@ class SecretRevealPage extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildTwoLineTitle(String text) {
+    final words = text.trim().split(RegExp(r'\s+'));
+    if (words.length <= 1) {
+      return _BoxedText(text: text, boxSize: 34, fontSize: 17);
+    }
+    return Column(
+      children: [
+        _BoxedText(text: words.first, boxSize: 34, fontSize: 17),
+        const SizedBox(height: 8),
+        _BoxedText(
+          text: words.sublist(1).join(' '),
+          boxSize: 34,
+          fontSize: 17,
+        ),
+      ],
     );
   }
 
@@ -257,25 +262,23 @@ class SecretRevealPage extends StatelessWidget {
       },
       child: Container(
         width: double.infinity,
-        height: MediaQuery.of(context).size.height < 700 ? 60 : 72,
+        height: 54,
         decoration: BoxDecoration(
           color: const Color(0xFF8B0000), // Dark Crimson/Maroon
-          borderRadius: BorderRadius.circular(
-            MediaQuery.of(context).size.height < 700 ? 16 : 20,
-          ),
+          borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.3),
-              blurRadius: 20,
-              offset: const Offset(0, 10),
+              blurRadius: 16,
+              offset: const Offset(0, 8),
             ),
           ],
         ),
         child: Center(
           child: _BoxedText(
             text: l10n.ready, // READY
-            boxSize: 32,
-            fontSize: 16,
+            boxSize: 26,
+            fontSize: 14,
             borderColor: Colors.transparent,
             isFilled: false,
           ),
@@ -365,25 +368,23 @@ class _RevealCard extends StatelessWidget {
         duration: const Duration(milliseconds: 500),
         curve: Curves.easeInOut,
         width: double.infinity,
-        height: MediaQuery.of(context).size.height < 700
-            ? MediaQuery.of(context).size.height * 0.4
-            : MediaQuery.of(context).size.height * 0.45,
+        height: MediaQuery.of(context).size.height < 700 ? 220 : 250,
         decoration: BoxDecoration(
           color: AppColors.surfaceContainerHigh,
-          borderRadius: BorderRadius.circular(40),
+          borderRadius: BorderRadius.circular(28),
           border: Border.all(color: Colors.white.withOpacity(0.05), width: 1),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.5),
-              blurRadius: 40,
-              offset: const Offset(0, 20),
+              blurRadius: 30,
+              offset: const Offset(0, 14),
             ),
             if (isRevealed)
               BoxShadow(
                 color: (isSpy ? AppColors.primaryRed : Colors.green)
                     .withOpacity(0.1),
-                blurRadius: 60,
-                spreadRadius: 10,
+                blurRadius: 48,
+                spreadRadius: 8,
               ),
           ],
         ),
@@ -392,8 +393,8 @@ class _RevealCard extends StatelessWidget {
           children: [
             // Icon
             Container(
-              width: 100,
-              height: 100,
+              width: 72,
+              height: 72,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: Colors.white.withOpacity(0.03),
@@ -406,33 +407,33 @@ class _RevealCard extends StatelessWidget {
                 isRevealed
                     ? Icons.lock_open_rounded
                     : Icons.lock_outline_rounded,
-                size: 40,
+                size: 30,
                 color: isRevealed
                     ? (isSpy ? AppColors.primaryRed : Colors.greenAccent)
                     : AppColors.primaryPink.withOpacity(0.5),
               ),
             ),
-            const SizedBox(height: 48),
+            const SizedBox(height: 22),
             if (!isRevealed) ...[
               Text(
                 l10n.pressToOpen,
                 style: GoogleFonts.epilogue(
-                  fontSize: 24,
+                  fontSize: 20,
                   fontWeight: FontWeight.w900,
                   color: AppColors.onSurface,
                   letterSpacing: 1,
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 8),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 40),
+                padding: const EdgeInsets.symmetric(horizontal: 28),
                 child: Text(
                   l10n.pressToOpenSubtitle,
                   textAlign: TextAlign.center,
                   style: GoogleFonts.manrope(
-                    fontSize: 13,
-                    color: AppColors.onSurface.withOpacity(0.4),
-                    height: 1.6,
+                    fontSize: 12,
+                    color: AppColors.onSurface.withOpacity(0.45),
+                    height: 1.5,
                   ),
                 ),
               ),
@@ -440,18 +441,18 @@ class _RevealCard extends StatelessWidget {
               Text(
                 isSpy ? l10n.youAreSpy : l10n.secretWordLabel,
                 style: GoogleFonts.epilogue(
-                  fontSize: 18,
+                  fontSize: 15,
                   fontWeight: FontWeight.w600,
                   color: (isSpy ? AppColors.primaryRed : Colors.greenAccent)
                       .withOpacity(0.8),
                   letterSpacing: 2,
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 12),
               Text(
                 isSpy ? '???' : secretWord,
                 style: GoogleFonts.epilogue(
-                  fontSize: 48,
+                  fontSize: 38,
                   fontWeight: FontWeight.w900,
                   color: AppColors.onSurface,
                 ),

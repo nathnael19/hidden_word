@@ -5,6 +5,7 @@ import 'package:hidden_word/core/style/app_colors.dart';
 import 'package:hidden_word/features/game/presentation/cubit/game_cubit.dart';
 import 'package:hidden_word/features/game/presentation/cubit/game_state.dart';
 import 'package:hidden_word/features/game/presentation/pages/results_page.dart';
+import 'package:hidden_word/features/game/presentation/pages/round_result_page.dart';
 import 'package:hidden_word/features/multiplayer/presentation/cubit/multiplayer_cubit.dart';
 import 'package:hidden_word/l10n/app_localizations.dart';
 
@@ -18,7 +19,12 @@ class VotingPage extends StatelessWidget {
       backgroundColor: AppColors.obsidian,
       body: BlocConsumer<GameCubit, GameState>(
         listener: (context, state) {
-          if (state.phase == GamePhase.results) {
+          if (state.phase == GamePhase.roundResult) {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => const RoundResultPage()),
+            );
+          } else if (state.phase == GamePhase.results) {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(builder: (context) => const ResultsPage()),
@@ -33,20 +39,20 @@ class VotingPage extends StatelessWidget {
                 _buildHeader(l10n),
                 Expanded(
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                    padding: const EdgeInsets.symmetric(horizontal: 20.0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const SizedBox(height: 32),
+                        const SizedBox(height: 16),
                         _buildVotingStatus(l10n),
-                        const SizedBox(height: 40),
+                        const SizedBox(height: 18),
                         _buildPlayerGrid(
                           context,
                           state,
                           mpState.playerName,
                           l10n,
                         ),
-                        const SizedBox(height: 32),
+                        const SizedBox(height: 16),
                       ],
                     ),
                   ),
@@ -62,39 +68,44 @@ class VotingPage extends StatelessWidget {
 
   Widget _buildHeader(AppLocalizations l10n) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
+      padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
       child: Column(
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l10n.votingStatus,
-                    style: GoogleFonts.epilogue(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.gold,
-                      letterSpacing: 2,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.votingStatus,
+                      style: GoogleFonts.epilogue(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.gold,
+                        letterSpacing: 2,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    l10n.whoIsTheSpy,
-                    style: GoogleFonts.epilogue(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w900,
-                      color: AppColors.onSurface,
+                    const SizedBox(height: 2),
+                    Text(
+                      l10n.whoIsTheSpy,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.epilogue(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w900,
+                        color: AppColors.onSurface,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
+              const SizedBox(width: 8),
               _buildDecisionIndicator(l10n),
             ],
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 12),
           Container(
             height: 1,
             width: double.infinity,
@@ -107,31 +118,31 @@ class VotingPage extends StatelessWidget {
 
   Widget _buildDecisionIndicator(AppLocalizations l10n) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
         color: Colors.white.withOpacity(0.03),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(color: Colors.white.withOpacity(0.05)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           const SizedBox(
-            width: 10,
-            height: 10,
+            width: 9,
+            height: 9,
             child: CircularProgressIndicator(
               strokeWidth: 2,
               valueColor: AlwaysStoppedAnimation<Color>(AppColors.gold),
             ),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: 6),
           Text(
             l10n.decisionInProgress,
             style: GoogleFonts.manrope(
               fontSize: 10,
               fontWeight: FontWeight.w800,
               color: AppColors.gold,
-              letterSpacing: 0.5,
+              letterSpacing: 0.4,
             ),
           ),
         ],
@@ -142,10 +153,10 @@ class VotingPage extends StatelessWidget {
   Widget _buildVotingStatus(AppLocalizations l10n) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
       decoration: BoxDecoration(
         color: AppColors.primaryRed.withOpacity(0.05),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: AppColors.primaryRed.withOpacity(0.1),
           width: 1,
@@ -156,12 +167,12 @@ class VotingPage extends StatelessWidget {
           Text(
             l10n.playersVoting,
             style: GoogleFonts.manrope(
-              fontSize: 14,
+              fontSize: 13,
               fontWeight: FontWeight.w600,
               color: AppColors.onSurface,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 4),
           Text(
             l10n.secretContinues,
             style: GoogleFonts.manrope(
@@ -180,28 +191,43 @@ class VotingPage extends StatelessWidget {
     String localName,
     AppLocalizations l10n,
   ) {
+    final eliminated = state.eliminatedPlayers.toSet();
+    final localEliminated = eliminated.contains(localName);
+    // Keep each survivor's original roster index so the host-authoritative
+    // votedPlayerIndex still lines up after eliminated players are filtered out.
+    final survivors = <MapEntry<int, String>>[
+      for (int i = 0; i < state.connectedPlayers.length; i++)
+        if (!eliminated.contains(state.connectedPlayers[i]))
+          MapEntry(i, state.connectedPlayers[i]),
+    ];
+
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
         maxCrossAxisExtent: 220,
-        mainAxisSpacing: 16,
-        crossAxisSpacing: 16,
-        childAspectRatio: MediaQuery.of(context).size.width < 380 ? 0.8 : 0.85,
+        mainAxisSpacing: 12,
+        crossAxisSpacing: 12,
+        childAspectRatio: MediaQuery.of(context).size.width < 380 ? 0.95 : 1.0,
       ),
-      itemCount: state.connectedPlayers.length,
-      itemBuilder: (context, index) {
-        final playerName = state.connectedPlayers[index];
+      itemCount: survivors.length,
+      itemBuilder: (context, gridIndex) {
+        final originalIndex = survivors[gridIndex].key;
+        final playerName = survivors[gridIndex].value;
         final isSelf = playerName == localName;
-        final isVoted = state.votedPlayerIndex == index;
+        final isVoted = state.votedPlayerIndex == originalIndex;
 
         return _VoteCard(
           name: playerName,
           isSelf: isSelf,
           isVoted: isVoted,
-          onVote: isSelf || state.isVotingReady
+          onVote: isSelf || state.isVotingReady || localEliminated
               ? null
-              : () => context.read<GameCubit>().selectVote(index),
+              : () {
+                  context.read<GameCubit>().selectVote(originalIndex);
+                  final mp = context.read<MultiplayerCubit>();
+                  mp.submitVote(mp.state.playerName, playerName);
+                },
           l10n: l10n,
         );
       },
@@ -211,7 +237,7 @@ class VotingPage extends StatelessWidget {
   Widget _buildBottomBranding(AppLocalizations l10n) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(32),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
@@ -291,11 +317,12 @@ class _VoteCard extends StatelessWidget {
       onTap: onVote,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
         decoration: BoxDecoration(
           color: isVoted
               ? AppColors.primaryRed.withOpacity(0.1)
               : AppColors.surfaceContainerHigh,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: isVoted
                 ? AppColors.primaryRed
@@ -306,8 +333,8 @@ class _VoteCard extends StatelessWidget {
               ? [
                   BoxShadow(
                     color: AppColors.primaryRed.withOpacity(0.2),
-                    blurRadius: 20,
-                    offset: const Offset(0, 10),
+                    blurRadius: 16,
+                    offset: const Offset(0, 8),
                   ),
                 ]
               : null,
@@ -319,8 +346,8 @@ class _VoteCard extends StatelessWidget {
               alignment: Alignment.center,
               children: [
                 Container(
-                  width: 64,
-                  height: 64,
+                  width: 46,
+                  height: 46,
                   decoration: BoxDecoration(
                     color: Colors.white.withOpacity(0.03),
                     shape: BoxShape.circle,
@@ -328,7 +355,7 @@ class _VoteCard extends StatelessWidget {
                 ),
                 Icon(
                   Icons.person_outline_rounded,
-                  size: 32,
+                  size: 24,
                   color: isVoted
                       ? AppColors.primaryRed
                       : AppColors.onSurface.withOpacity(0.3),
@@ -338,34 +365,37 @@ class _VoteCard extends StatelessWidget {
                     bottom: 0,
                     right: 0,
                     child: CircleAvatar(
-                      radius: 10,
+                      radius: 8,
                       backgroundColor: AppColors.primaryRed,
-                      child: Icon(Icons.check, size: 12, color: Colors.white),
+                      child: Icon(Icons.check, size: 10, color: Colors.white),
                     ),
                   ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 10),
             Text(
               isSelf ? "$name (${l10n.badgeHost})" : name,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
               style: GoogleFonts.epilogue(
-                fontSize: 16,
+                fontSize: 14,
                 fontWeight: FontWeight.w800,
                 color: AppColors.onSurface,
               ),
             ),
-            const SizedBox(height: 16),
-            if (!isSelf)
+            if (!isSelf) ...[
+              const SizedBox(height: 10),
               Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
+                  horizontal: 14,
+                  vertical: 6,
                 ),
                 decoration: BoxDecoration(
                   color: isVoted
                       ? AppColors.primaryRed
                       : Colors.white.withOpacity(0.05),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
                   isVoted ? l10n.votedSelected : l10n.votedSelect,
@@ -379,6 +409,7 @@ class _VoteCard extends StatelessWidget {
                   ),
                 ),
               ),
+            ],
           ],
         ),
       ),

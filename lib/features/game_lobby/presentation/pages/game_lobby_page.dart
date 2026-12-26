@@ -47,14 +47,13 @@ class _GameLobbyPageState extends State<GameLobbyPage>
                 _buildHeader(),
                 const SizedBox(height: 20),
                 _buildHostCard(),
-                const SizedBox(height: 10),
-                const SizedBox(height: 32),
+                const SizedBox(height: 12),
                 _buildJoinCard(),
                 const SizedBox(height: 24),
                 _buildNearbyGamesSection(state),
                 const SizedBox(height: 32),
                 _buildWifiInfoAlert(),
-                const SizedBox(height: 120), // Clearance for bottom navigation
+                const SizedBox(height: 32),
               ],
             ),
           ),
@@ -94,7 +93,7 @@ class _GameLobbyPageState extends State<GameLobbyPage>
         ),
         const SizedBox(height: 8),
         Text(
-          'Choose how you want to join the digital ritual.',
+          'Host a new game or join one nearby.',
           style: GoogleFonts.beVietnamPro(fontSize: 14, color: Colors.white60),
         ),
       ],
@@ -102,125 +101,92 @@ class _GameLobbyPageState extends State<GameLobbyPage>
   }
 
   Widget _buildHostCard() {
-    return GestureDetector(
+    return _buildActionCard(
       onTap: () {
         context.read<HomeCubit>().setConnectViewMode(ConnectViewMode.host);
       },
-      child: Container(
-        width: double.infinity,
-        decoration: BoxDecoration(
-          color: AppColors.primaryRed.withOpacity(0.9),
-          borderRadius: BorderRadius.circular(24),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.primaryRed.withOpacity(0.3),
-              blurRadius: 20,
-              offset: const Offset(0, 10),
-            ),
-          ],
+      backgroundColor: AppColors.primaryRed.withOpacity(0.9),
+      boxShadow: [
+        BoxShadow(
+          color: AppColors.primaryRed.withOpacity(0.25),
+          blurRadius: 14,
+          offset: const Offset(0, 6),
         ),
-        child: Stack(
-          children: [
-            Positioned(
-              right: -20,
-              top: -20,
-              child: Opacity(
-                opacity: 0.1,
-                child: Icon(Icons.sensors, size: 160, color: Colors.white),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(24.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(
-                    Icons.fort_rounded,
-                    color: AppColors.gold,
-                    size: 32,
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    'Host a Game',
-                    style: GoogleFonts.epilogue(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    'Create a room for others to join.',
-                    style: GoogleFonts.beVietnamPro(
-                      fontSize: 13,
-                      color: Colors.white.withOpacity(0.8),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
+      ],
+      icon: Icons.fort_rounded,
+      iconColor: AppColors.gold,
+      title: 'Host a Game',
+      subtitle: 'Create a room for others to join.',
+      subtitleColor: Colors.white.withOpacity(0.8),
     );
   }
 
   Widget _buildJoinCard() {
-    return GestureDetector(
+    return _buildActionCard(
       onTap: () {
         context.read<HomeCubit>().setConnectViewMode(ConnectViewMode.join);
       },
+      backgroundColor: AppColors.surfaceContainerHigh,
+      icon: Icons.sensors,
+      iconColor: AppColors.primaryRed,
+      title: 'Join a Game',
+      subtitle: 'Scan the local network for games.',
+      subtitleColor: Colors.white60,
+    );
+  }
+
+  Widget _buildActionCard({
+    required VoidCallback onTap,
+    required Color backgroundColor,
+    required IconData icon,
+    required Color iconColor,
+    required String title,
+    required String subtitle,
+    required Color subtitleColor,
+    List<BoxShadow>? boxShadow,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
       child: Container(
         width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
         decoration: BoxDecoration(
-          color: AppColors.surfaceContainerHigh,
-          borderRadius: BorderRadius.circular(24),
+          color: backgroundColor,
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: boxShadow,
         ),
-        child: Stack(
+        child: Row(
           children: [
-            Positioned(
-              right: -20,
-              top: -20,
-              child: Opacity(
-                opacity: 0.05,
-                child: Icon(
-                  Icons.travel_explore_rounded,
-                  size: 160,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(24.0),
+            Icon(icon, color: iconColor, size: 24),
+            const SizedBox(width: 14),
+            Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(
-                    Icons.sensors,
-                    color: AppColors.primaryRed,
-                    size: 32,
-                  ),
-                  const SizedBox(height: 12),
                   Text(
-                    'Join a Game',
+                    title,
                     style: GoogleFonts.epilogue(
-                      fontSize: 24,
+                      fontSize: 17,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 2),
                   Text(
-                    'Scan the local network for games.',
+                    subtitle,
                     style: GoogleFonts.beVietnamPro(
-                      fontSize: 13,
-                      color: Colors.white60,
+                      fontSize: 12,
+                      color: subtitleColor,
                     ),
                   ),
                 ],
               ),
+            ),
+            Icon(
+              Icons.chevron_right_rounded,
+              color: Colors.white.withOpacity(0.5),
+              size: 20,
             ),
           ],
         ),

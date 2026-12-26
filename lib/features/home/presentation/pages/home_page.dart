@@ -6,10 +6,9 @@ import 'package:hidden_word/features/home/presentation/cubit/home_cubit.dart';
 import 'package:hidden_word/features/home/presentation/cubit/home_state.dart';
 import 'package:hidden_word/features/home/presentation/widgets/game_card.dart';
 import 'package:hidden_word/features/home/presentation/widgets/launcher_hero_section.dart';
-import 'package:hidden_word/features/home/presentation/widgets/home_bottom_nav_bar.dart';
 import 'package:hidden_word/features/home/presentation/widgets/connect_section.dart';
-import 'package:hidden_word/features/game/presentation/pages/hidden_word_setup_page.dart';
 import 'package:hidden_word/features/settings/presentation/pages/settings_page.dart';
+import 'package:hidden_word/l10n/app_localizations.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -27,6 +26,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) {
         if (state is HomeLoading) {
@@ -38,26 +38,78 @@ class _HomePageState extends State<HomePage> {
           );
         }
 
-        final currentIndex = (state is HomeLoaded) ? state.currentTabIndex : 0;
-
         return Scaffold(
           backgroundColor: AppColors.obsidian,
-          body: _buildBody(state, currentIndex),
-          bottomNavigationBar: const HomeBottomNavBar(),
+          extendBodyBehindAppBar: true,
+          appBar: _buildAppBar(context, l10n),
+          body: _buildVaultTab(),
         );
       },
     );
   }
 
-  Widget _buildBody(HomeState state, int currentIndex) {
-    return IndexedStack(
-      index: currentIndex,
-      children: [
-        _buildVaultTab(),
-        const ConnectSection(),
-        _buildRulesTab(),
-        const SettingsPage(),
+  PreferredSizeWidget _buildAppBar(
+    BuildContext context,
+    AppLocalizations l10n,
+  ) {
+    return AppBar(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      title: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            l10n.appTitlePart1,
+            style: GoogleFonts.epilogue(
+              fontSize: 18,
+              fontWeight: FontWeight.w900,
+              color: AppColors.onSurface,
+              letterSpacing: 1.2,
+            ),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            l10n.appTitlePart2,
+            style: GoogleFonts.epilogue(
+              fontSize: 18,
+              fontWeight: FontWeight.w900,
+              color: AppColors.primaryPink,
+              letterSpacing: 1.2,
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        IconButton(
+          icon: const Icon(Icons.sensors_rounded),
+          color: AppColors.onSurface,
+          tooltip: l10n.connectNav,
+          onPressed: () => _openConnect(context),
+        ),
+        IconButton(
+          icon: const Icon(Icons.settings_rounded),
+          color: AppColors.onSurface,
+          tooltip: l10n.settingsNav,
+          onPressed: () => _openSettings(context),
+        ),
+        const SizedBox(width: 8),
       ],
+    );
+  }
+
+  void _openConnect(BuildContext context) {
+    context.read<HomeCubit>().setConnectViewMode(ConnectViewMode.main);
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const ConnectSection()),
+    );
+  }
+
+  void _openSettings(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const SettingsPage()),
     );
   }
 
@@ -74,82 +126,43 @@ class _HomePageState extends State<HomePage> {
               ),
               SliverPadding(
                 padding: const EdgeInsets.symmetric(horizontal: 24.0),
-                sliver: SliverGrid(
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 1,
-                    mainAxisSpacing: 20,
-                    childAspectRatio: 1.4,
-                  ),
+                sliver: SliverList(
                   delegate: SliverChildListDelegate([
                     GameCard(
                       title: 'HIDDEN WORD',
-                      subtitle: 'UNCOVER THE TRAITOR',
-                      description: 'Find the secret word while spotting the spy among you.',
-                      icon: Icons.security_rounded,
+                      subtitle: 'FIND THE SPY',
+                      description: 'Guess who the spy is while keeping the secret word safe.',
                       accentColor: AppColors.primaryPink,
                       onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const HiddenWordSetupPage(),
-                          ),
-                        );
+                        // flow.md §2: a game can only start from a real session,
+                        // so route the player to Connect to host or join.
+                        _openConnect(context);
                       },
                     ),
+                    const SizedBox(height: 12),
                     const GameCard(
                       title: 'SPYFALL',
                       subtitle: 'COMING SOON',
-                      description: 'A classic game of social deduction in a variety of locations.',
-                      icon: Icons.location_on_rounded,
+                      description: 'A classic social deduction game set in different locations.',
                       accentColor: AppColors.gold,
                       isLocked: true,
                     ),
+                    const SizedBox(height: 12),
                     const GameCard(
                       title: 'UNDERCOVER',
                       subtitle: 'COMING SOON',
-                      description: 'Can you survive the interrogation without blowing your cover?',
-                      icon: Icons.visibility_off_rounded,
+                      description: 'Blend in, answer carefully, and don\'t blow your cover.',
                       accentColor: AppColors.primaryRed,
                       isLocked: true,
                     ),
                   ]),
                 ),
               ),
-              const SliverToBoxAdapter(child: SizedBox(height: 100)),
+              const SliverToBoxAdapter(child: SizedBox(height: 32)),
             ],
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildRulesTab() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Icon(Icons.menu_book_rounded, color: AppColors.gold, size: 64),
-          const SizedBox(height: 24),
-          Text(
-            'Rules Manual',
-            style: GoogleFonts.epilogue(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: AppColors.onSurface,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            'COMING SOON TO YOUR HUD',
-            style: GoogleFonts.manrope(
-              fontSize: 12,
-              fontWeight: FontWeight.w900,
-              color: AppColors.onSurface.withOpacity(0.3),
-              letterSpacing: 2,
-            ),
-          ),
-        ],
-      ),
     );
   }
 
