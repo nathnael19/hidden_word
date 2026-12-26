@@ -6,7 +6,6 @@ class GameCard extends StatelessWidget {
   final String title;
   final String subtitle;
   final String description;
-  final IconData icon;
   final Color accentColor;
   final bool isLocked;
   final VoidCallback? onTap;
@@ -16,7 +15,6 @@ class GameCard extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.description,
-    required this.icon,
     this.accentColor = AppColors.primaryPink,
     this.isLocked = false,
     this.onTap,
@@ -31,7 +29,7 @@ class GameCard extends StatelessWidget {
         opacity: isLocked ? 0.6 : 1.0,
         child: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(32),
+            borderRadius: BorderRadius.circular(20),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -41,37 +39,29 @@ class GameCard extends StatelessWidget {
               ],
             ),
             border: Border.all(
-              color: isLocked 
-                  ? Colors.white.withOpacity(0.05) 
-                  : accentColor.withOpacity(0.2),
+              color: isLocked
+                  ? Colors.white.withOpacity(0.05)
+                  : accentColor.withOpacity(0.25),
               width: 1.5,
             ),
             boxShadow: [
               if (!isLocked)
                 BoxShadow(
                   color: accentColor.withOpacity(0.05),
-                  blurRadius: 20,
-                  offset: const Offset(0, 10),
+                  blurRadius: 16,
+                  offset: const Offset(0, 6),
                 ),
             ],
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(32),
+            borderRadius: BorderRadius.circular(20),
             child: Stack(
               children: [
-                // Decorative icon in background
-                Positioned(
-                  right: -20,
-                  bottom: -20,
-                  child: Icon(
-                    icon,
-                    size: 140,
-                    color: accentColor.withOpacity(0.03),
-                  ),
-                ),
-                
                 Padding(
-                  padding: const EdgeInsets.all(24.0),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20.0,
+                    vertical: 16.0,
+                  ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -79,26 +69,33 @@ class GameCard extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Container(
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              color: accentColor.withOpacity(0.1),
-                              borderRadius: BorderRadius.circular(16),
+                          Expanded(
+                            child: Text(
+                              title,
+                              style: GoogleFonts.epilogue(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w900,
+                                color: AppColors.onSurface,
+                              ),
                             ),
-                            child: Icon(icon, color: accentColor, size: 28),
                           ),
                           if (isLocked)
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 4,
+                              ),
                               decoration: BoxDecoration(
                                 color: Colors.white.withOpacity(0.05),
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: Colors.white.withOpacity(0.1)),
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(
+                                  color: Colors.white.withOpacity(0.1),
+                                ),
                               ),
                               child: Text(
                                 'SOON',
                                 style: GoogleFonts.manrope(
-                                  fontSize: 10,
+                                  fontSize: 9,
                                   fontWeight: FontWeight.w900,
                                   color: Colors.white.withOpacity(0.5),
                                   letterSpacing: 1,
@@ -107,38 +104,31 @@ class GameCard extends StatelessWidget {
                             ),
                         ],
                       ),
-                      const SizedBox(height: 32),
-                      Text(
-                        title,
-                        style: GoogleFonts.epilogue(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w900,
-                          color: AppColors.onSurface,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 2),
                       Text(
                         subtitle,
                         style: GoogleFonts.beVietnamPro(
-                          fontSize: 14,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600,
-                          color: isLocked ? AppColors.onSurface.withOpacity(0.3) : accentColor,
+                          color: isLocked
+                              ? AppColors.onSurface.withOpacity(0.3)
+                              : accentColor,
                           letterSpacing: 0.5,
                         ),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 6),
                       Text(
                         description,
                         style: GoogleFonts.beVietnamPro(
-                          fontSize: 13,
-                          color: AppColors.onSurface.withOpacity(0.4),
-                          height: 1.5,
+                          fontSize: 12,
+                          color: AppColors.onSurface.withOpacity(0.45),
+                          height: 1.35,
                         ),
                       ),
                     ],
                   ),
                 ),
-                
+
                 // InkWell overlay
                 Positioned.fill(
                   child: Material(
@@ -147,7 +137,7 @@ class GameCard extends StatelessWidget {
                       onTap: isLocked ? null : onTap,
                       splashColor: accentColor.withOpacity(0.1),
                       highlightColor: accentColor.withOpacity(0.05),
-                      borderRadius: BorderRadius.circular(32),
+                      borderRadius: BorderRadius.circular(20),
                     ),
                   ),
                 ),

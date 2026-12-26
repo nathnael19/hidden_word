@@ -11,6 +11,7 @@ import 'package:hidden_word/features/game/presentation/cubit/game_state.dart';
 import 'package:hidden_word/features/game/presentation/pages/secret_reveal_page.dart'
     hide GoogleFonts;
 import 'package:hidden_word/features/join_room/presentation/widgets/join_room_hero.dart';
+import 'package:hidden_word/features/join_room/presentation/widgets/joined_room_ready_view.dart';
 import 'package:hidden_word/features/join_room/presentation/widgets/nearby_games_list.dart';
 import 'package:hidden_word/features/qr/presentation/pages/qr_scanner_page.dart';
 import 'package:hidden_word/l10n/app_localizations.dart';
@@ -73,6 +74,19 @@ class _JoinRoomPageState extends State<JoinRoomPage>
       ],
       child: BlocBuilder<MultiplayerCubit, MultiplayerState>(
         builder: (context, state) {
+          if (state.status == MultiplayerStatus.connected) {
+            return JoinedRoomReadyView(
+              state: state,
+              onLeave: () async {
+                final cubit = context.read<MultiplayerCubit>();
+                await cubit.stopMultiplayer();
+                if (context.mounted) {
+                  cubit.searchHosts();
+                }
+              },
+            );
+          }
+
           return SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
@@ -86,27 +100,22 @@ class _JoinRoomPageState extends State<JoinRoomPage>
                       padding: const EdgeInsets.only(bottom: 12),
                       child: _buildErrorBanner(state.errorMessage!),
                     ),
-                  if (state.status == MultiplayerStatus.connected)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: _buildConnectedBanner(l10n),
-                    ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 16),
                   const JoinRoomHero(),
                   const SizedBox(height: 16),
-                  // _buildPlayerNameCard(l10n),
-                  const SizedBox(height: 20),
                   _buildScanQrButton(context, l10n),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 14),
                   _buildOrDivider(),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 14),
                   NearbyGamesList(
                     state: state,
                     scanAnimation: _scanController,
                     onJoin: (service) =>
                         context.read<MultiplayerCubit>().connectToHost(service),
+                    onRefresh: () =>
+                        context.read<MultiplayerCubit>().searchHosts(),
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 16),
                   _buildConnectivityInfoBanner(l10n),
                   const SizedBox(height: 120),
                 ],
@@ -133,35 +142,35 @@ class _JoinRoomPageState extends State<JoinRoomPage>
       },
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
           color: AppColors.surfaceContainerHigh.withOpacity(0.5),
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(18),
           border: Border.all(color: AppColors.primaryPink.withOpacity(0.2)),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
-              padding: const EdgeInsets.all(10),
+              padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
                 color: AppColors.primaryPink.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
               ),
               child: Icon(
                 Icons.qr_code_scanner_rounded,
                 color: AppColors.primaryPink.withOpacity(0.8),
-                size: 22,
+                size: 20,
               ),
             ),
-            const SizedBox(width: 16),
+            const SizedBox(width: 14),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Scan QR Code',
                   style: GoogleFonts.epilogue(
-                    fontSize: 16,
+                    fontSize: 15,
                     fontWeight: FontWeight.w900,
                     color: Colors.white,
                   ),
@@ -249,41 +258,6 @@ class _JoinRoomPageState extends State<JoinRoomPage>
     );
   }
 
-  Widget _buildConnectedBanner(AppLocalizations l10n) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.green.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.green.withOpacity(0.3)),
-      ),
-      child: Row(
-        children: [
-          const SizedBox(
-            width: 16,
-            height: 16,
-            child: CircularProgressIndicator(
-              strokeWidth: 2,
-              color: Colors.greenAccent,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              l10n.connectedHostWaiting,
-              style: GoogleFonts.beVietnamPro(
-                fontSize: 13,
-                color: Colors.greenAccent.shade100,
-                height: 1.35,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget _buildErrorBanner(String message) {
     return Container(
       width: double.infinity,
@@ -306,17 +280,17 @@ class _JoinRoomPageState extends State<JoinRoomPage>
 
   Widget _buildConnectivityInfoBanner(AppLocalizations l10n) {
     return Container(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerHigh.withOpacity(0.3),
-        borderRadius: BorderRadius.circular(32),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(color: Colors.white.withOpacity(0.05)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.all(6),
             decoration: const BoxDecoration(
               color: AppColors.gold,
               shape: BoxShape.circle,
@@ -324,17 +298,17 @@ class _JoinRoomPageState extends State<JoinRoomPage>
             child: const Icon(
               Icons.info_outline_rounded,
               color: AppColors.obsidian,
-              size: 16,
+              size: 14,
             ),
           ),
-          const SizedBox(width: 20),
+          const SizedBox(width: 14),
           Expanded(
             child: RichText(
               text: TextSpan(
                 style: GoogleFonts.manrope(
-                  fontSize: 14,
+                  fontSize: 12,
                   color: Colors.white.withOpacity(0.4),
-                  height: 1.5,
+                  height: 1.45,
                 ),
                 children: [
                   TextSpan(text: l10n.connectivityInfoPart1),
