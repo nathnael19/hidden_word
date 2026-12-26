@@ -41,7 +41,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
   void _completeOnboarding() {
     if (_nameController.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter your Agent Code Name')),
+        const SnackBar(content: Text('Please enter your nickname')),
       );
       return;
     }
@@ -135,7 +135,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     ),
                     alignment: Alignment.center,
                     child: Text(
-                      _currentPage == 2 ? 'INITIALIZE PROTOCOL' : 'CONTINUE',
+                      _currentPage == 2 ? 'GET STARTED' : 'NEXT',
                       style: GoogleFonts.manrope(
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
@@ -175,7 +175,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'RECRUITMENT\nIN PROGRESS',
+            'WELCOME TO\nHIDDEN WORD',
             style: GoogleFonts.epilogue(
               fontSize: 40,
               fontWeight: FontWeight.w900,
@@ -194,7 +194,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
           ),
           const SizedBox(height: 32),
           Text(
-            'The digital ritual of social deduction is starting. We need agents who can see through the shadows.',
+            'Everyone gets the same secret word—except the spy. Give clever clues, listen closely, and find out who is faking it.',
             style: GoogleFonts.manrope(
               fontSize: 18,
               color: Colors.white.withOpacity(0.7),
@@ -214,7 +214,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'IDENTITY\nASSIGNMENT',
+            'PICK A\nNICKNAME',
             style: GoogleFonts.epilogue(
               fontSize: 40,
               fontWeight: FontWeight.w900,
@@ -224,7 +224,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
           ),
           const SizedBox(height: 32),
           Text(
-            'Every agent needs a code name. Choose yours carefully, or generate a random one.',
+            'Choose a name your friends will recognize, or tap the icon to roll a random one.',
             style: GoogleFonts.manrope(
               fontSize: 16,
               color: Colors.white.withOpacity(0.6),
@@ -251,7 +251,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       color: Colors.white,
                     ),
                     decoration: InputDecoration(
-                      hintText: 'AGENT CODE NAME',
+                      hintText: 'YOUR NICKNAME',
                       hintStyle: GoogleFonts.epilogue(
                         color: Colors.white.withOpacity(0.2),
                         fontSize: 18,
@@ -300,7 +300,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'LINGUISTIC\nPROTOCOLS',
+                'CHOOSE YOUR\nLANGUAGE',
                 style: GoogleFonts.epilogue(
                   fontSize: 40,
                   fontWeight: FontWeight.w900,
@@ -310,7 +310,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
               ),
               const SizedBox(height: 32),
               Text(
-                'Choose the language for your mission instructions.',
+                'Pick the language you want to play in.',
                 style: GoogleFonts.manrope(
                   fontSize: 16,
                   color: Colors.white.withOpacity(0.6),

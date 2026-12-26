@@ -14,6 +14,7 @@ class MultiplayerService {
   BonsoirBroadcast? _broadcast;
   BonsoirDiscovery? _discovery;
   StreamSubscription? _discoverySubscription;
+  Timer? _pruneTimer;
   HttpServer? _server;
   WebSocketChannel? _clientChannel;
 
@@ -36,13 +37,19 @@ class MultiplayerService {
       });
     });
 
+    // Listen on every interface (0.0.0.0), not just the one IP we guessed for
+    // [ip]. When the host is a Wi-Fi hotspot, clients dial the AP gateway
+    // address, which is frequently a different interface than getWifiIP()
+    // reports — binding to a single NIC there refuses those connections even
+    // though mDNS discovery succeeded. We still advertise [ip] below as the
+    // address clients should reach us on.
     HttpServer? server;
     int port = kWebSocketPort;
     try {
-      server = await shelf_io.serve(handler, ip, kWebSocketPort);
+      server = await shelf_io.serve(handler, InternetAddress.anyIPv4, kWebSocketPort);
       port = server.port;
     } on SocketException catch (_) {
-      server = await shelf_io.serve(handler, ip, 0);
+      server = await shelf_io.serve(handler, InternetAddress.anyIPv4, 0);
       port = server.port;
     }
     _server = server;
@@ -71,8 +78,12 @@ class MultiplayerService {
   }
 
   Future<void> stopServer() async {
-    await _broadcast?.stop();
-    await _server?.close();
+    try {
+      await _broadcast?.stop();
+    } catch (_) {}
+    try {
+      await _server?.close(force: true);
+    } catch (_) {}
     _server = null;
     _broadcast = null;
   }
@@ -82,27 +93,45 @@ class MultiplayerService {
     required Function(List<BonsoirService>) onServicesUpdate,
   }) async {
     if (kIsWeb) return;
-    await _discoverySubscription?.cancel();
-    await _discovery?.stop();
+    await stopDiscovery();
 
     _discovery = BonsoirDiscovery(type: '_hiddenword._tcp');
     await _discovery!.initialize();
 
     final List<BonsoirService> discoveredServices = [];
 
+    Future<void> addIfReachable(BonsoirService service) async {
+      final reachable = await _isServiceReachable(service);
+      if (!reachable || _discovery == null) return;
+      discoveredServices.removeWhere((s) => s.name == service.name);
+      discoveredServices.add(service);
+      onServicesUpdate(List.from(discoveredServices));
+    }
+
     _discoverySubscription = _discovery!.eventStream!.listen((event) {
       if (event is BonsoirDiscoveryServiceResolvedEvent) {
-        final service = event.service;
-        discoveredServices.removeWhere((s) => s.name == service.name);
-        discoveredServices.add(service);
-        onServicesUpdate(List.from(discoveredServices));
+        addIfReachable(event.service);
       } else if (event is BonsoirDiscoveryServiceFoundEvent) {
-        final service = event.service;
-        discoveredServices.removeWhere((s) => s.name == service.name);
-        discoveredServices.add(service);
-        onServicesUpdate(List.from(discoveredServices));
+        addIfReachable(event.service);
       } else if (event is BonsoirDiscoveryServiceLostEvent) {
         discoveredServices.removeWhere((s) => s.name == event.service.name);
+        onServicesUpdate(List.from(discoveredServices));
+      }
+    });
+
+    // Periodically prune hosts that stopped broadcasting without emitting a
+    // platform mDNS ServiceLost event (common on Android NsdManager).
+    _pruneTimer = Timer.periodic(const Duration(seconds: 3), (_) async {
+      if (discoveredServices.isEmpty || _discovery == null) return;
+      final snapshot = List<BonsoirService>.from(discoveredServices);
+      bool changed = false;
+      for (final service in snapshot) {
+        if (!await _isServiceReachable(service)) {
+          discoveredServices.removeWhere((s) => s.name == service.name);
+          changed = true;
+        }
+      }
+      if (changed && _discovery != null) {
         onServicesUpdate(List.from(discoveredServices));
       }
     });
@@ -110,7 +139,34 @@ class MultiplayerService {
     await _discovery!.start();
   }
 
+  Future<bool> _isServiceReachable(BonsoirService service) async {
+    final ipRaw = service.attributes['ip'] ??
+        service.attributes['IP'] ??
+        service.host ??
+        _extractIpFromService(service);
+    if (ipRaw == null || ipRaw.isEmpty) return false;
+
+    final port = (service.port != 0)
+        ? service.port
+        : (_extractPortFromService(service) ?? kWebSocketPort);
+
+    try {
+      final ip = await _resolveToIPv4(ipRaw);
+      final socket = await Socket.connect(
+        ip,
+        port,
+        timeout: const Duration(milliseconds: 700),
+      );
+      socket.destroy();
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<void> stopDiscovery() async {
+    _pruneTimer?.cancel();
+    _pruneTimer = null;
     await _discoverySubscription?.cancel();
     await _discovery?.stop();
     _discoverySubscription = null;
@@ -144,11 +200,20 @@ class MultiplayerService {
     }
 
     final url = Uri.parse("ws://$ip:$port");
-    _clientChannel = WebSocketChannel.connect(url);
+    final channel = WebSocketChannel.connect(url);
+    _clientChannel = channel;
 
-    await _clientChannel!.ready.timeout(const Duration(seconds: 5));
+    try {
+      await channel.ready.timeout(const Duration(seconds: 5));
+    } catch (_) {
+      // The handshake never completed — close the half-open socket and clear
+      // it so a retry doesn't reuse a dead channel.
+      await channel.sink.close();
+      if (identical(_clientChannel, channel)) _clientChannel = null;
+      rethrow;
+    }
 
-    _clientChannel!.stream.listen(onMessage, onDone: onDone);
+    channel.stream.listen(onMessage, onDone: onDone);
 
     return {'ip': ip, 'port': port, 'url': url};
   }
@@ -167,11 +232,18 @@ class MultiplayerService {
     required Function() onDone,
   }) async {
     final url = Uri.parse('ws://$ip:$port');
-    _clientChannel = WebSocketChannel.connect(url);
+    final channel = WebSocketChannel.connect(url);
+    _clientChannel = channel;
 
-    await _clientChannel!.ready.timeout(const Duration(seconds: 8));
+    try {
+      await channel.ready.timeout(const Duration(seconds: 8));
+    } catch (_) {
+      await channel.sink.close();
+      if (identical(_clientChannel, channel)) _clientChannel = null;
+      rethrow;
+    }
 
-    _clientChannel!.stream.listen(onMessage, onDone: onDone);
+    channel.stream.listen(onMessage, onDone: onDone);
 
     return {'ip': ip, 'port': port, 'url': url};
   }
@@ -180,6 +252,10 @@ class MultiplayerService {
     for (final client in clients) {
       client.sink.add(message);
     }
+  }
+
+  void sendToClient(WebSocketChannel client, String message) {
+    client.sink.add(message);
   }
 
   void sendToHost(String message) {

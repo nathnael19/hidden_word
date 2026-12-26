@@ -10,12 +10,14 @@ class NearbyGamesList extends StatelessWidget {
   final MultiplayerState state;
   final Animation<double> scanAnimation;
   final Function(BonsoirService) onJoin;
+  final VoidCallback? onRefresh;
 
   const NearbyGamesList({
     super.key,
     required this.state,
     required this.scanAnimation,
     required this.onJoin,
+    this.onRefresh,
   });
 
   @override
@@ -37,25 +39,29 @@ class NearbyGamesList extends StatelessWidget {
         Text(
           l10n.nearbyGames,
           style: GoogleFonts.epilogue(
-            fontSize: 24,
+            fontSize: 18,
             fontWeight: FontWeight.w900,
             color: Colors.white,
             letterSpacing: -0.5,
           ),
         ),
-        Row(
-          children: [
-            Text(
-              l10n.autoScanning,
-              style: GoogleFonts.manrope(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: Colors.white.withOpacity(0.25),
+        GestureDetector(
+          onTap: onRefresh,
+          behavior: HitTestBehavior.opaque,
+          child: Row(
+            children: [
+              Text(
+                l10n.autoScanning,
+                style: GoogleFonts.manrope(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.white.withOpacity(0.25),
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            Icon(Icons.sync, size: 14, color: Colors.white.withOpacity(0.25)),
-          ],
+              const SizedBox(width: 8),
+              Icon(Icons.sync, size: 14, color: Colors.white.withOpacity(0.25)),
+            ],
+          ),
         ),
       ],
     );
@@ -93,30 +99,30 @@ class NearbyGamesList extends StatelessWidget {
     if (state.discoveredServices.isEmpty) {
       return Center(
         child: Container(
-          padding: const EdgeInsets.all(32),
+          padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: Colors.white.withOpacity(0.02),
-            borderRadius: BorderRadius.circular(32),
+            borderRadius: BorderRadius.circular(20),
             border: Border.all(color: Colors.white.withOpacity(0.05)),
           ),
           child: Column(
             children: [
               Icon(
                 Icons.signal_cellular_connected_no_internet_4_bar_rounded,
-                size: 48,
-                color: Colors.white.withOpacity(0.05),
+                size: 32,
+                color: Colors.white.withOpacity(0.08),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 12),
               Text(
                 l10n.noRoomsLocated,
                 style: GoogleFonts.epilogue(
-                  fontSize: 14,
+                  fontSize: 13,
                   fontWeight: FontWeight.w900,
-                  color: Colors.white.withOpacity(0.2),
+                  color: Colors.white.withOpacity(0.25),
                   letterSpacing: 1,
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 6),
               Text(
                 l10n.ensureHostVisible,
                 textAlign: TextAlign.center,
@@ -159,37 +165,37 @@ class _NearbyGameTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerHigh.withOpacity(0.5),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(color: Colors.white.withOpacity(0.05)),
       ),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           onTap: onJoin,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(18),
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             child: Row(
               children: [
                 Container(
-                  width: 56,
-                  height: 56,
+                  width: 42,
+                  height: 42,
                   decoration: BoxDecoration(
                     color: Colors.white.withOpacity(0.05),
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(
                     host.toLowerCase().contains('room')
                         ? Icons.door_front_door_rounded
                         : Icons.sports_esports_rounded,
                     color: Colors.white.withOpacity(0.4),
-                    size: 24,
+                    size: 20,
                   ),
                 ),
-                const SizedBox(width: 20),
+                const SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -197,13 +203,13 @@ class _NearbyGameTile extends StatelessWidget {
                       Text(
                         host,
                         style: GoogleFonts.epilogue(
-                          fontSize: 18,
+                          fontSize: 16,
                           fontWeight: FontWeight.w900,
                           color: Colors.white,
                           letterSpacing: -0.2,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 2),
                       Text(
                         l10n.readyToDeploy,
                         style: GoogleFonts.manrope(
