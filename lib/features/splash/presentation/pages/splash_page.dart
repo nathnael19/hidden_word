@@ -85,42 +85,50 @@ class _SplashPageState extends State<SplashPage>
 
           // Main Content
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 40.0),
+            padding: const EdgeInsets.symmetric(horizontal: 28.0),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const Spacer(flex: 3),
 
                 // ??? Logo Boxes
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    _buildQuestionBox('ስ'),
-                    _buildQuestionBox('ው'),
-                    _buildQuestionBox('ር'),
-                    const SizedBox(width: 12),
-                    _buildQuestionBox('ቃ'),
-                    _buildQuestionBox('ል'),
-                  ],
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      _buildQuestionBox('ስ'),
+                      _buildQuestionBox('ው'),
+                      _buildQuestionBox('ር'),
+                      const SizedBox(width: 10),
+                      _buildQuestionBox('ቃ'),
+                      _buildQuestionBox('ል'),
+                    ],
+                  ),
                 ),
 
-                const SizedBox(height: 24),
+                const SizedBox(height: 16),
 
                 // SEWUR KAL
-                Text(
-                  'SEWUR KAL',
-                  style: GoogleFonts.epilogue(
-                    fontSize: 42,
-                    fontWeight: FontWeight.w900,
-                    color: AppColors.gold,
-                    letterSpacing: 8,
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    'SEWUR KAL',
+                    maxLines: 1,
+                    softWrap: false,
+                    style: GoogleFonts.epilogue(
+                      fontSize: 28,
+                      fontWeight: FontWeight.w900,
+                      color: AppColors.gold,
+                      letterSpacing: 5,
+                    ),
                   ),
                 ),
 
                 // Red Accent Line
                 Container(
                   margin: const EdgeInsets.only(top: 8),
-                  width: 60,
+                  width: 48,
                   height: 3,
                   decoration: BoxDecoration(
                     color: AppColors.primaryRed,
@@ -128,17 +136,21 @@ class _SplashPageState extends State<SplashPage>
                   ),
                 ),
 
-                const SizedBox(height: 48),
+                const SizedBox(height: 28),
 
                 // Tagline
-                Text(
-                  'The digital ritual of social deduction.\nTrust no one, unveil the hidden.',
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.beVietnamPro(
-                    fontSize: 16,
-                    color: AppColors.onSurface.withOpacity(0.7),
-                    height: 1.6,
-                    fontWeight: FontWeight.w300,
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    'Find the spy. Guard the word.',
+                    maxLines: 1,
+                    softWrap: false,
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.beVietnamPro(
+                      fontSize: 13,
+                      color: AppColors.onSurface.withOpacity(0.7),
+                      fontWeight: FontWeight.w300,
+                    ),
                   ),
                 ),
 
@@ -147,7 +159,7 @@ class _SplashPageState extends State<SplashPage>
                 // Initialising Ritual Progress
                 _buildLoadingSection(),
 
-                const SizedBox(height: 60),
+                const SizedBox(height: 40),
               ],
             ),
           ),
@@ -159,13 +171,13 @@ class _SplashPageState extends State<SplashPage>
   Widget _buildQuestionBox(String text) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 2),
-      width: 42,
-      height: 52,
+      width: 36,
+      height: 44,
       alignment: Alignment.center,
       child: Text(
         text,
         style: GoogleFonts.epilogue(
-          fontSize: 32,
+          fontSize: 26,
           fontWeight: FontWeight.bold,
           color: AppColors.onSurface,
         ),
@@ -207,21 +219,26 @@ class _SplashPageState extends State<SplashPage>
         const SizedBox(height: 16),
 
         // Initialising Ritual Text
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              'INITIALISING RITUAL',
-              style: GoogleFonts.manrope(
-                fontSize: 12,
-                fontWeight: FontWeight.w800,
-                color: AppColors.onSurface.withOpacity(0.8),
-                letterSpacing: 2,
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                'LOADING',
+                maxLines: 1,
+                softWrap: false,
+                style: GoogleFonts.manrope(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.onSurface.withOpacity(0.8),
+                  letterSpacing: 1.5,
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            _buildAnimatedDots(),
-          ],
+              const SizedBox(width: 8),
+              _buildAnimatedDots(),
+            ],
+          ),
         ),
       ],
     );

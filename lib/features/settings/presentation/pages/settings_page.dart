@@ -40,24 +40,38 @@ class _SettingsPageState extends State<SettingsPage> {
           _nameController.text = state.playerName;
         }
 
-        return SafeArea(
-          bottom: false,
-          child: SingleChildScrollView(
+        return Scaffold(
+          backgroundColor: AppColors.obsidian,
+          appBar: AppBar(
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            scrolledUnderElevation: 0,
+            iconTheme: const IconThemeData(color: AppColors.onSurface),
+            title: Text(
+              l10n.settingsTitle,
+              style: GoogleFonts.epilogue(
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+                color: AppColors.onSurface,
+              ),
+            ),
+          ),
+          body: SafeArea(
+            bottom: false,
+            child: SingleChildScrollView(
             physics: const BouncingScrollPhysics(),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0),
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(height: 15),
-                  _buildHeader(l10n),
-                  const SizedBox(height: 40),
+                  const SizedBox(height: 8),
                   _buildSectionTitle(l10n.agentProfile),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 10),
                   _buildAgentNameCard(context, state, l10n),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 20),
                   _buildSectionTitle(l10n.gameplayAccessibility),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 10),
                   _buildSettingCard(
                     icon: Icons.language_rounded,
                     title: l10n.languageLabel,
@@ -66,7 +80,7 @@ class _SettingsPageState extends State<SettingsPage> {
                         : l10n.englishSubtitle,
                     trailing: _buildLanguageToggle(context, state.language),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 10),
                   _buildSettingCard(
                     icon: Icons.volume_up_rounded,
                     title: l10n.soundEffects,
@@ -77,7 +91,7 @@ class _SettingsPageState extends State<SettingsPage> {
                           context.read<SettingsCubit>().toggleSound(),
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 10),
                   _buildSettingCard(
                     icon: Icons.vibration_rounded,
                     title: l10n.hapticFeedback,
@@ -88,7 +102,7 @@ class _SettingsPageState extends State<SettingsPage> {
                           context.read<SettingsCubit>().toggleHaptic(),
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 10),
                   _buildSettingCard(
                     icon: Icons.timer_outlined,
                     title: l10n.gameTimer,
@@ -99,60 +113,26 @@ class _SettingsPageState extends State<SettingsPage> {
                           context.read<SettingsCubit>().toggleTimer(),
                     ),
                   ),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 20),
                   _buildSectionTitle(l10n.knowledgeBase),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 10),
                   _buildLinkCard(
                     icon: Icons.history_edu_rounded,
                     title: l10n.credits,
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 10),
                   _buildLinkCard(
                     icon: Icons.groups_rounded,
                     title: l10n.aboutDevelopers,
                   ),
-                  const SizedBox(height: 40),
-                  _buildRitualCard(l10n),
-                  const SizedBox(height: 120), // Bottom nav space
+                  const SizedBox(height: 24),
                 ],
               ),
             ),
           ),
+        ),
         );
       },
-    );
-  }
-
-  Widget _buildHeader(AppLocalizations l10n) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.settingsTitle,
-              style: GoogleFonts.epilogue(
-                fontSize: 30,
-                fontWeight: FontWeight.w900,
-                color: AppColors.onSurface,
-                letterSpacing: -1,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              l10n.personalizeRitual,
-              style: GoogleFonts.manrope(
-                fontSize: 10,
-                fontWeight: FontWeight.w800,
-                color: AppColors.onSurface.withValues(alpha: 0.4),
-                letterSpacing: 1.5,
-              ),
-            ),
-          ],
-        ),
-      ],
     );
   }
 
@@ -175,26 +155,26 @@ class _SettingsPageState extends State<SettingsPage> {
     required Widget trailing,
   }) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerHigh.withValues(alpha: 0.6),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         children: [
           Container(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
               color: AppColors.obsidian,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(
               icon,
               color: AppColors.primaryRed.withValues(alpha: 0.8),
-              size: 24,
+              size: 20,
             ),
           ),
-          const SizedBox(width: 20),
+          const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -202,7 +182,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 Text(
                   title,
                   style: GoogleFonts.epilogue(
-                    fontSize: 18,
+                    fontSize: 15,
                     fontWeight: FontWeight.bold,
                     color: AppColors.onSurface,
                   ),
@@ -210,7 +190,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 Text(
                   subtitle,
                   style: GoogleFonts.beVietnamPro(
-                    fontSize: 13,
+                    fontSize: 12,
                     color: AppColors.onSurface.withValues(alpha: 0.4),
                   ),
                 ),
@@ -225,24 +205,24 @@ class _SettingsPageState extends State<SettingsPage> {
 
   Widget _buildLinkCard({required IconData icon, required String title}) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerHigh.withValues(alpha: 0.6),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         children: [
           Icon(
             icon,
             color: AppColors.primaryRed.withValues(alpha: 0.8),
-            size: 24,
+            size: 20,
           ),
-          const SizedBox(width: 20),
+          const SizedBox(width: 14),
           Expanded(
             child: Text(
               title,
               style: GoogleFonts.epilogue(
-                fontSize: 18,
+                fontSize: 15,
                 fontWeight: FontWeight.bold,
                 color: AppColors.onSurface,
               ),
@@ -251,6 +231,7 @@ class _SettingsPageState extends State<SettingsPage> {
           Icon(
             Icons.chevron_right_rounded,
             color: AppColors.onSurface.withValues(alpha: 0.2),
+            size: 20,
           ),
         ],
       ),
@@ -259,22 +240,22 @@ class _SettingsPageState extends State<SettingsPage> {
 
   Widget _buildLanguageToggle(BuildContext context, String currentLang) {
     return Container(
-      padding: const EdgeInsets.all(4),
+      padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
         color: AppColors.obsidian,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         children: [
           GestureDetector(
             onTap: () => context.read<SettingsCubit>().setLanguage('am'),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
                 color: currentLang == 'am'
                     ? AppColors.primaryRed.withValues(alpha: 0.2)
                     : Colors.transparent,
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(7),
               ),
               child: Text(
                 'አማርኛ',
@@ -292,12 +273,12 @@ class _SettingsPageState extends State<SettingsPage> {
           GestureDetector(
             onTap: () => context.read<SettingsCubit>().setLanguage('en'),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
                 color: currentLang == 'en'
                     ? AppColors.primaryRed.withValues(alpha: 0.2)
                     : Colors.transparent,
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(7),
               ),
               child: Text(
                 'EN',
@@ -322,29 +303,22 @@ class _SettingsPageState extends State<SettingsPage> {
     AppLocalizations l10n,
   ) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerHigh.withValues(alpha: 0.6),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: AppColors.gold.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(
-                  Icons.fingerprint_rounded,
-                  color: AppColors.gold.withValues(alpha: 0.8),
-                  size: 18,
-                ),
+              Icon(
+                Icons.fingerprint_rounded,
+                color: AppColors.gold.withValues(alpha: 0.8),
+                size: 15,
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 6),
               Text(
                 l10n.codename,
                 style: GoogleFonts.manrope(
@@ -356,12 +330,12 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 8),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
             decoration: BoxDecoration(
               color: AppColors.obsidian,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
             ),
             child: Row(
@@ -370,7 +344,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   child: TextField(
                     controller: _nameController,
                     style: GoogleFonts.epilogue(
-                      fontSize: 18,
+                      fontSize: 15,
                       fontWeight: FontWeight.bold,
                       color: AppColors.onSurface,
                     ),
@@ -382,8 +356,11 @@ class _SettingsPageState extends State<SettingsPage> {
                       }
                     },
                     decoration: InputDecoration(
+                      isDense: true,
+                      contentPadding: const EdgeInsets.symmetric(vertical: 10),
                       hintText: l10n.identifyYourself,
                       hintStyle: GoogleFonts.epilogue(
+                        fontSize: 15,
                         color: AppColors.onSurface.withValues(alpha: 0.2),
                       ),
                       border: InputBorder.none,
@@ -391,6 +368,8 @@ class _SettingsPageState extends State<SettingsPage> {
                   ),
                 ),
                 IconButton(
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(),
                   onPressed: () {
                     final names = [
                       'SHADOW',
@@ -447,53 +426,6 @@ class _SettingsPageState extends State<SettingsPage> {
       activeThumbColor: Colors.white,
       activeTrackColor: AppColors.primaryRed,
       inactiveTrackColor: AppColors.obsidian,
-    );
-  }
-
-  Widget _buildRitualCard(AppLocalizations l10n) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(32),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceContainerHigh.withValues(alpha: 0.6),
-        borderRadius: BorderRadius.circular(36),
-        image: DecorationImage(
-          image: const AssetImage(
-            'assets/ritualist_avatar.png',
-          ), // Fallback pattern
-          opacity: 0.05,
-          colorFilter: ColorFilter.mode(
-            AppColors.primaryRed.withValues(alpha: 0.1),
-            BlendMode.srcIn,
-          ),
-          alignment: Alignment.bottomRight,
-          fit: BoxFit.none,
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.ritualContinues,
-            style: GoogleFonts.epilogue(
-              fontSize: 22,
-              fontWeight: FontWeight.w900,
-              fontStyle: FontStyle.italic,
-              color: AppColors.gold.withValues(alpha: 0.9),
-              letterSpacing: -0.5,
-            ),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            l10n.ritualContinuesSubtitle,
-            style: GoogleFonts.beVietnamPro(
-              fontSize: 15,
-              color: AppColors.onSurface.withValues(alpha: 0.5),
-              height: 1.6,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

@@ -5,6 +5,8 @@ import 'package:hidden_word/features/multiplayer/presentation/cubit/multiplayer_
 import 'package:hidden_word/l10n/app_localizations.dart';
 
 class StartMissionButton extends StatelessWidget {
+  static const int minPlayersToStart = 3;
+
   final MultiplayerState netState;
   final VoidCallback onStartTap;
 
@@ -17,12 +19,15 @@ class StartMissionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final bool canStart = netState.status == MultiplayerStatus.hosting;
+    final int totalPlayers = netState.connectedPlayers.length + 1;
+    final bool hasEnoughPlayers = totalPlayers >= minPlayersToStart;
+    final bool canStart =
+        netState.status == MultiplayerStatus.hosting && hasEnoughPlayers;
     return Column(
       children: [
         SizedBox(
           width: double.infinity,
-          height: 64,
+          height: 52,
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: canStart
@@ -31,7 +36,7 @@ class StartMissionButton extends StatelessWidget {
               foregroundColor: Colors.white,
               elevation: 0,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(16),
               ),
               shadowColor: AppColors.primaryRed.withOpacity(0.5),
             ),
@@ -39,16 +44,18 @@ class StartMissionButton extends StatelessWidget {
             child: Text(
               l10n.beginMission,
               style: GoogleFonts.manrope(
-                fontSize: 14,
+                fontSize: 13,
                 fontWeight: FontWeight.w900,
                 letterSpacing: 2,
               ),
             ),
           ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 12),
         Text(
-          l10n.briefingRequirement,
+          netState.status == MultiplayerStatus.hosting && !hasEnoughPlayers
+              ? l10n.minPlayersRequirement(totalPlayers)
+              : l10n.briefingRequirement,
           textAlign: TextAlign.center,
           style: GoogleFonts.manrope(
             fontSize: 9,
