@@ -20,17 +20,15 @@ class AgentRosterSection extends StatelessWidget {
     return Column(
       children: [
         _buildPlayersHeader(totalCount, l10n),
-        const SizedBox(height: 24),
+        const SizedBox(height: 12),
         GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
             maxCrossAxisExtent: 220,
-            crossAxisSpacing: 16,
-            mainAxisSpacing: 16,
-            childAspectRatio: MediaQuery.of(context).size.width < 380
-                ? 0.75
-                : 0.85,
+            crossAxisSpacing: 10,
+            mainAxisSpacing: 10,
+            childAspectRatio: 1.45,
           ),
           itemCount: totalCount < 4 ? 4 : totalCount,
           itemBuilder: (context, index) {
@@ -66,7 +64,7 @@ class AgentRosterSection extends StatelessWidget {
         Text(
           l10n.agentRoster,
           style: GoogleFonts.epilogue(
-            fontSize: 24,
+            fontSize: 18,
             fontWeight: FontWeight.w900,
             color: Colors.white,
             letterSpacing: -0.5,
@@ -107,12 +105,12 @@ class _PlayerCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerHigh.withOpacity(0.5),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: isHost
               ? AppColors.primaryRed.withOpacity(0.3)
               : Colors.white.withOpacity(0.05),
-          width: isHost ? 2 : 1,
+          width: isHost ? 1.5 : 1,
         ),
       ),
       clipBehavior: Clip.antiAlias,
@@ -145,38 +143,38 @@ class _PlayerCard extends StatelessWidget {
               ),
             ),
           Padding(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(12),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Container(
-                  width: 56,
-                  height: 56,
+                  width: 34,
+                  height: 34,
                   decoration: BoxDecoration(
                     color: Colors.white.withOpacity(0.05),
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(
                     isHost ? Icons.security_rounded : Icons.person_rounded,
                     color: isHost
                         ? AppColors.primaryRed.withOpacity(0.8)
                         : Colors.white.withOpacity(0.4),
-                    size: 24,
+                    size: 18,
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 8),
                 Text(
                   player['name'],
                   textAlign: TextAlign.center,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.epilogue(
-                    fontSize: 14,
+                    fontSize: 13,
                     fontWeight: FontWeight.w900,
                     color: Colors.white,
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 4),
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 8,
@@ -216,7 +214,7 @@ class _WaitingSlot extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white.withOpacity(0.02),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: Colors.white.withOpacity(0.03),
           style: BorderStyle.solid,
@@ -226,7 +224,7 @@ class _WaitingSlot extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
               color: Colors.white.withOpacity(0.02),
               shape: BoxShape.circle,
@@ -234,10 +232,10 @@ class _WaitingSlot extends StatelessWidget {
             child: Icon(
               Icons.radio_button_unchecked_rounded,
               color: Colors.white.withOpacity(0.1),
-              size: 20,
+              size: 16,
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 6),
           Text(
             l10n.statusEncrypting,
             style: GoogleFonts.manrope(

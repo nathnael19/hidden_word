@@ -21,7 +21,7 @@ class RoomLobbyHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _buildBackNavigation(l10n),
-        const SizedBox(height: 24),
+        const SizedBox(height: 16),
         _buildHeader(netState, l10n),
       ],
     );
@@ -66,69 +66,54 @@ class RoomLobbyHeader extends StatelessWidget {
       width: double.infinity,
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerHigh.withOpacity(0.5),
-        borderRadius: BorderRadius.circular(32),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(color: Colors.white.withOpacity(0.05)),
       ),
-      clipBehavior: Clip.antiAlias,
-      child: Stack(
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Positioned(
-            right: -20,
-            top: -20,
-            child: Opacity(
-              opacity: 0.05,
-              child: Icon(
-                Icons.radar,
-                size: 160,
-                color: AppColors.primaryRed.withOpacity(0.1),
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(32),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: AppColors.primaryRed.withOpacity(0.1),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        Icons.broadcast_on_home,
-                        size: 20,
-                        color: AppColors.primaryRed.withOpacity(0.8),
-                      ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: AppColors.primaryRed.withOpacity(0.1),
+                      shape: BoxShape.circle,
                     ),
-                    _buildConnectionBadge(netState, l10n),
-                  ],
-                ),
-                const SizedBox(height: 24),
-                Text(
-                  l10n.hostMission,
-                  style: GoogleFonts.epilogue(
-                    fontSize: 36,
-                    fontWeight: FontWeight.w900,
-                    color: Colors.white,
-                    letterSpacing: -0.5,
+                    child: Icon(
+                      Icons.broadcast_on_home,
+                      size: 16,
+                      color: AppColors.primaryRed.withOpacity(0.8),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  isHosting
-                      ? l10n.broadcastingFrequency
-                      : l10n.initializeFrequency,
-                  style: GoogleFonts.manrope(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white.withOpacity(0.4),
+                  const SizedBox(width: 12),
+                  Text(
+                    l10n.hostMission,
+                    style: GoogleFonts.epilogue(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w900,
+                      color: Colors.white,
+                      letterSpacing: -0.5,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
+              _buildConnectionBadge(netState, l10n),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            isHosting
+                ? l10n.broadcastingFrequency
+                : l10n.initializeFrequency,
+            style: GoogleFonts.manrope(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: Colors.white.withOpacity(0.45),
             ),
           ),
         ],
