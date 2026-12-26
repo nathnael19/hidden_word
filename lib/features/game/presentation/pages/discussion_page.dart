@@ -5,6 +5,8 @@ import 'package:hidden_word/core/style/app_colors.dart';
 import 'package:hidden_word/features/game/presentation/cubit/game_cubit.dart';
 import 'package:hidden_word/features/game/presentation/cubit/game_state.dart';
 import 'package:hidden_word/features/game/presentation/pages/voting_page.dart';
+import 'package:hidden_word/features/multiplayer/presentation/cubit/multiplayer_cubit.dart';
+import 'package:hidden_word/features/multiplayer/presentation/cubit/multiplayer_state.dart';
 import 'package:hidden_word/l10n/app_localizations.dart';
 
 class DiscussionPage extends StatelessWidget {
@@ -26,6 +28,10 @@ class DiscussionPage extends StatelessWidget {
           }
         },
         builder: (context, state) {
+          final mpState = context.watch<MultiplayerCubit>().state;
+          final isHost =
+              mpState.status == MultiplayerStatus.hosting ||
+              mpState.status == MultiplayerStatus.initial;
           return Stack(
             children: [
               SingleChildScrollView(
@@ -33,16 +39,20 @@ class DiscussionPage extends StatelessWidget {
                   children: [
                     const SizedBox(height: 24),
                     _buildPhaseHeader(l10n),
-                    const SizedBox(height: 48),
-                    _buildTimerSection(context, state.timerSeconds, l10n),
-                    const SizedBox(height: 64),
+                    const SizedBox(height: 36),
+                    _buildTimerSection(context, state, l10n),
+                    if (isHost) ...[
+                      const SizedBox(height: 20),
+                      _buildSkipToVotingButton(context),
+                    ],
+                    const SizedBox(height: 36),
                     _buildActivePlayersSection(context, state, l10n),
                     const SizedBox(height: 120), // Placeholder for bottom bar
                   ],
                 ),
               ),
               // Peeking Bottom Sheet logic
-              _buildPeekingToolbar(context, state, l10n),
+              _buildPeekingToolbar(context, state, mpState, l10n),
             ],
           );
         },
@@ -119,15 +129,40 @@ class DiscussionPage extends StatelessWidget {
     );
   }
 
+  Widget _buildSkipToVotingButton(BuildContext context) {
+    return OutlinedButton.icon(
+      onPressed: () {
+        context.read<GameCubit>().startVoting(isHost: true);
+      },
+      style: OutlinedButton.styleFrom(
+        foregroundColor: AppColors.gold,
+        side: BorderSide(color: AppColors.gold.withOpacity(0.45)),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      ),
+      icon: const Icon(Icons.skip_next_rounded, size: 18),
+      label: Text(
+        'GO TO VOTING',
+        style: GoogleFonts.manrope(
+          fontSize: 12,
+          fontWeight: FontWeight.w800,
+          letterSpacing: 1.2,
+        ),
+      ),
+    );
+  }
+
   Widget _buildTimerSection(
     BuildContext context,
-    int seconds,
+    GameState state,
     AppLocalizations l10n,
   ) {
+    final seconds = state.timerSeconds;
     final minutes = (seconds / 60).floor();
     final remainingSeconds = (seconds % 60).toString().padLeft(2, '0');
-    const totalDiscussionTime = 105; // Matches GameCubit.startDiscussion
-    final progress = seconds / totalDiscussionTime;
+    final totalDiscussionTime =
+        state.discussionDurationSeconds > 0 ? state.discussionDurationSeconds : 90;
+    final progress = (seconds / totalDiscussionTime).clamp(0.0, 1.0);
 
     final screenWidth = MediaQuery.of(context).size.width;
     final timerSize = screenWidth < 360 ? 180.0 : 220.0;
@@ -181,6 +216,13 @@ class DiscussionPage extends StatelessWidget {
     GameState state,
     AppLocalizations l10n,
   ) {
+    final eliminated = state.eliminatedPlayers.toSet();
+    final hostName =
+        state.connectedPlayers.isNotEmpty ? state.connectedPlayers.first : null;
+    final activePlayers = state.connectedPlayers
+        .where((player) => !eliminated.contains(player))
+        .toList();
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24.0),
       child: Column(
@@ -204,7 +246,7 @@ class DiscussionPage extends StatelessWidget {
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
-                  l10n.onlineCount(state.connectedPlayers.length),
+                  l10n.onlineCount(activePlayers.length),
                   style: GoogleFonts.manrope(
                     fontSize: 10,
                     fontWeight: FontWeight.w900,
@@ -226,12 +268,13 @@ class DiscussionPage extends StatelessWidget {
                   ? 1.4
                   : 1.3,
             ),
-            itemCount: state.connectedPlayers.length,
+            itemCount: activePlayers.length,
             itemBuilder: (context, index) {
+              final playerName = activePlayers[index];
               return _PlayerCard(
-                name: state.connectedPlayers[index],
-                // First player in list is host
-                isHost: index == 0,
+                name: playerName,
+                // First player in the original roster is the host
+                isHost: playerName == hostName,
               );
             },
           ),
@@ -243,8 +286,10 @@ class DiscussionPage extends StatelessWidget {
   Widget _buildPeekingToolbar(
     BuildContext context,
     GameState state,
+    MultiplayerState mpState,
     AppLocalizations l10n,
   ) {
+    final isSpy = state.isSpyPlayer(mpState.playerName);
     return Positioned(
       bottom: 0,
       left: 0,
@@ -270,28 +315,37 @@ class DiscussionPage extends StatelessWidget {
                       Container(
                         width: 8,
                         height: 8,
-                        decoration: const BoxDecoration(
-                          color: Colors.greenAccent,
+                        decoration: BoxDecoration(
+                          color: isSpy
+                              ? AppColors.primaryRed
+                              : Colors.greenAccent,
                           shape: BoxShape.circle,
                         ),
                       ),
                       const SizedBox(width: 12),
                       Text(
-                        l10n.yourSecretWord,
+                        isSpy ? l10n.youAreSpy : l10n.yourSecretWord,
                         style: GoogleFonts.manrope(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
-                          color: AppColors.onSurface.withOpacity(0.4),
+                          color: isSpy
+                              ? AppColors.primaryRed
+                              : AppColors.onSurface.withOpacity(0.4),
                         ),
                       ),
                       const SizedBox(width: 8),
-                      Text(
-                        state.secretWord,
-                        style: GoogleFonts.epilogue(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w900,
-                          color: AppColors.gold,
-                          letterSpacing: 1,
+                      Flexible(
+                        child: Text(
+                          isSpy ? '???' : state.secretWord,
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.epilogue(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w900,
+                            color: isSpy
+                                ? AppColors.primaryRed
+                                : AppColors.gold,
+                            letterSpacing: 1,
+                          ),
                         ),
                       ),
                     ],
@@ -358,23 +412,39 @@ class _SmallBoxedTitle extends StatelessWidget {
   final String text;
   const _SmallBoxedTitle({required this.text});
 
-  @override
-  Widget build(BuildContext context) {
+  Widget _buildLine(String line) {
     return Row(
       mainAxisSize: MainAxisSize.min,
-      children: text.split('').map((char) {
+      children: line.split('').map((char) {
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 2),
           child: Text(
             char,
             style: GoogleFonts.epilogue(
-              fontSize: 12,
+              fontSize: 11,
               fontWeight: FontWeight.w900,
               color: AppColors.primaryRed,
+              height: 1.15,
             ),
           ),
         );
       }).toList(),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final words = text.trim().split(RegExp(r'\s+'));
+    if (words.length <= 1) {
+      return _buildLine(text);
+    }
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _buildLine(words.first),
+        const SizedBox(height: 2),
+        _buildLine(words.sublist(1).join(' ')),
+      ],
     );
   }
 }

@@ -1,6 +1,9 @@
 import 'package:equatable/equatable.dart';
 
-enum GamePhase { reveal, discussion, voting, results }
+enum GamePhase { reveal, discussion, voting, roundResult, results }
+
+/// Result of evaluating the win condition after a round's ejection.
+enum GameOutcome { spiesCaught, spiesWin, continueGame }
 
 class GameState extends Equatable {
   final int currentPlayerIndex;
@@ -24,8 +27,24 @@ class GameState extends Equatable {
   final List<String> categoryIds;
   /// Number of spies configured for this session.
   final int spyCount;
+  /// Host-configured discussion duration in seconds.
+  final int discussionDurationSeconds;
   /// How many players have pressed ready (host-authoritative, synced).
   final int playersReadyCount;
+  /// Players voted out across the rounds played so far.
+  final List<String> eliminatedPlayers;
+  /// The player ejected in the most recent round, or null if no one was.
+  final String? lastEliminatedName;
+  /// Whether the most recently ejected player was a spy (public reveal).
+  final bool lastEliminatedWasSpy;
+  /// True once a terminal win/loss has been decided.
+  final bool gameOver;
+  /// When [gameOver], true if the citizens won (all spies caught).
+  final bool citizensWin;
+
+  /// True when [playerName] is assigned as a spy for this round.
+  bool isSpyPlayer(String playerName) =>
+      playerName.isNotEmpty && spyPlayerNames.contains(playerName);
 
   const GameState({
     this.currentPlayerIndex = 1,
@@ -45,7 +64,13 @@ class GameState extends Equatable {
     this.sessionActive = false,
     this.categoryIds = const ['food'],
     this.spyCount = 1,
+    this.discussionDurationSeconds = 90,
     this.playersReadyCount = 0,
+    this.eliminatedPlayers = const [],
+    this.lastEliminatedName,
+    this.lastEliminatedWasSpy = false,
+    this.gameOver = false,
+    this.citizensWin = false,
   });
 
   factory GameState.fromJson(Map<String, dynamic> json) {
@@ -84,7 +109,14 @@ class GameState extends Equatable {
       sessionActive: json['sessionActive'] as bool? ?? false,
       categoryIds: parseCategoryIds(),
       spyCount: json['spyCount'] as int? ?? 1,
+      discussionDurationSeconds:
+          json['discussionDurationSeconds'] as int? ?? 90,
       playersReadyCount: json['playersReadyCount'] as int? ?? 0,
+      eliminatedPlayers: List<String>.from(json['eliminatedPlayers'] ?? []),
+      lastEliminatedName: json['lastEliminatedName'] as String?,
+      lastEliminatedWasSpy: json['lastEliminatedWasSpy'] as bool? ?? false,
+      gameOver: json['gameOver'] as bool? ?? false,
+      citizensWin: json['citizensWin'] as bool? ?? false,
     );
   }
 
@@ -107,7 +139,13 @@ class GameState extends Equatable {
       'sessionActive': sessionActive,
       'categoryIds': categoryIds,
       'spyCount': spyCount,
+      'discussionDurationSeconds': discussionDurationSeconds,
       'playersReadyCount': playersReadyCount,
+      'eliminatedPlayers': eliminatedPlayers,
+      'lastEliminatedName': lastEliminatedName,
+      'lastEliminatedWasSpy': lastEliminatedWasSpy,
+      'gameOver': gameOver,
+      'citizensWin': citizensWin,
     };
   }
 
@@ -129,8 +167,15 @@ class GameState extends Equatable {
     bool? sessionActive,
     List<String>? categoryIds,
     int? spyCount,
+    int? discussionDurationSeconds,
     int? playersReadyCount,
+    List<String>? eliminatedPlayers,
+    String? lastEliminatedName,
+    bool? lastEliminatedWasSpy,
+    bool? gameOver,
+    bool? citizensWin,
     bool clearVotedPlayer = false,
+    bool clearLastEliminated = false,
   }) {
     return GameState(
       currentPlayerIndex: currentPlayerIndex ?? this.currentPlayerIndex,
@@ -150,7 +195,16 @@ class GameState extends Equatable {
       sessionActive: sessionActive ?? this.sessionActive,
       categoryIds: categoryIds ?? this.categoryIds,
       spyCount: spyCount ?? this.spyCount,
+      discussionDurationSeconds:
+          discussionDurationSeconds ?? this.discussionDurationSeconds,
       playersReadyCount: playersReadyCount ?? this.playersReadyCount,
+      eliminatedPlayers: eliminatedPlayers ?? this.eliminatedPlayers,
+      lastEliminatedName: clearLastEliminated
+          ? null
+          : (lastEliminatedName ?? this.lastEliminatedName),
+      lastEliminatedWasSpy: lastEliminatedWasSpy ?? this.lastEliminatedWasSpy,
+      gameOver: gameOver ?? this.gameOver,
+      citizensWin: citizensWin ?? this.citizensWin,
     );
   }
 
@@ -173,6 +227,12 @@ class GameState extends Equatable {
         sessionActive,
         categoryIds,
         spyCount,
+        discussionDurationSeconds,
         playersReadyCount,
+        eliminatedPlayers,
+        lastEliminatedName,
+        lastEliminatedWasSpy,
+        gameOver,
+        citizensWin,
       ];
 }
