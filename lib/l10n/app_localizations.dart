@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -119,7 +116,7 @@ abstract class AppLocalizations {
   /// No description provided for @appSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Find the spy among you. Speak carefully, trust no one.'**
+  /// **'One of you is the spy. Choose your words carefully.'**
   String get appSubtitle;
 
   /// No description provided for @homeNav.
@@ -167,13 +164,13 @@ abstract class AppLocalizations {
   /// No description provided for @startMission.
   ///
   /// In en, this message translates to:
-  /// **'START MISSION'**
+  /// **'START GAME'**
   String get startMission;
 
   /// No description provided for @preparePokerFace.
   ///
   /// In en, this message translates to:
-  /// **'PREPARE YOUR POKER FACE'**
+  /// **'KEEP A STRAIGHT FACE'**
   String get preparePokerFace;
 
   /// No description provided for @settingsTitle.
@@ -185,7 +182,7 @@ abstract class AppLocalizations {
   /// No description provided for @personalizeRitual.
   ///
   /// In en, this message translates to:
-  /// **'PERSONALIZE YOUR RITUAL'**
+  /// **'GAME SETTINGS'**
   String get personalizeRitual;
 
   /// No description provided for @gameplayAccessibility.
@@ -203,7 +200,7 @@ abstract class AppLocalizations {
   /// No description provided for @englishSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Mission Language (English)'**
+  /// **'English'**
   String get englishSubtitle;
 
   /// No description provided for @amharicSubtitle.
@@ -221,7 +218,7 @@ abstract class AppLocalizations {
   /// No description provided for @soundEffectsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Immersive ritual sounds'**
+  /// **'Game sound effects'**
   String get soundEffectsSubtitle;
 
   /// No description provided for @hapticFeedback.
@@ -233,7 +230,7 @@ abstract class AppLocalizations {
   /// No description provided for @hapticFeedbackSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Tactile tension cues'**
+  /// **'Vibrate on taps and alerts'**
   String get hapticFeedbackSubtitle;
 
   /// No description provided for @gameTimer.
@@ -245,13 +242,13 @@ abstract class AppLocalizations {
   /// No description provided for @gameTimerSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Visible countdown during play'**
+  /// **'Show countdown timer'**
   String get gameTimerSubtitle;
 
   /// No description provided for @knowledgeBase.
   ///
   /// In en, this message translates to:
-  /// **'KNOWLEDGE BASE'**
+  /// **'HELP & INFO'**
   String get knowledgeBase;
 
   /// No description provided for @credits.
@@ -269,67 +266,67 @@ abstract class AppLocalizations {
   /// No description provided for @ritualContinues.
   ///
   /// In en, this message translates to:
-  /// **'THE RITUAL CONTINUES'**
+  /// **'YOUR PROGRESS'**
   String get ritualContinues;
 
   /// No description provided for @ritualContinuesSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Your progress is automatically saved to the Vault. Level up your rank to unlock exclusive traditional avatars and hidden word packs.'**
+  /// **'Your stats are saved automatically. Keep playing to unlock new avatars and word packs.'**
   String get ritualContinuesSubtitle;
 
   /// No description provided for @abortMission.
   ///
   /// In en, this message translates to:
-  /// **'ABORT MISSION'**
+  /// **'LEAVE GAME'**
   String get abortMission;
 
   /// No description provided for @agentProfile.
   ///
   /// In en, this message translates to:
-  /// **'AGENT PROFILE'**
+  /// **'YOUR PROFILE'**
   String get agentProfile;
 
   /// No description provided for @codename.
   ///
   /// In en, this message translates to:
-  /// **'CODENAME'**
+  /// **'NICKNAME'**
   String get codename;
 
   /// No description provided for @identifyYourself.
   ///
   /// In en, this message translates to:
-  /// **'IDENTIFY YOURSELF...'**
+  /// **'ENTER YOUR NAME...'**
   String get identifyYourself;
 
   /// No description provided for @connectedHostWaiting.
   ///
   /// In en, this message translates to:
-  /// **'Connected! Waiting for the host to start the game...'**
+  /// **'Connected! Waiting for the host to start...'**
   String get connectedHostWaiting;
 
   /// No description provided for @connectivityInfo.
   ///
   /// In en, this message translates to:
-  /// **'Ensure all players are connected to the same WiFi network or mobile hotspot to discover nearby games instantly.'**
+  /// **'Make sure everyone is on the same Wi-Fi or mobile hotspot to find nearby games.'**
   String get connectivityInfo;
 
   /// No description provided for @connectivityInfoPart1.
   ///
   /// In en, this message translates to:
-  /// **'Ensure all players are connected to the '**
+  /// **'Make sure everyone is on the '**
   String get connectivityInfoPart1;
 
   /// No description provided for @connectivityInfoPart2.
   ///
   /// In en, this message translates to:
-  /// **'same WiFi network'**
+  /// **'same Wi-Fi'**
   String get connectivityInfoPart2;
 
   /// No description provided for @connectivityInfoPart3.
   ///
   /// In en, this message translates to:
-  /// **' or mobile hotspot to discover nearby games instantly.'**
+  /// **' or mobile hotspot to find nearby games.'**
   String get connectivityInfoPart3;
 
   /// No description provided for @playerIdLabel.
@@ -347,7 +344,7 @@ abstract class AppLocalizations {
   /// No description provided for @secretWordReveal.
   ///
   /// In en, this message translates to:
-  /// **'SECRET WORD REVEAL'**
+  /// **'YOUR SECRET WORD'**
   String get secretWordReveal;
 
   /// No description provided for @playerReadyStatus.
@@ -359,7 +356,7 @@ abstract class AppLocalizations {
   /// No description provided for @dontShowSecret.
   ///
   /// In en, this message translates to:
-  /// **'Don\'t show your secret word to anyone'**
+  /// **'Keep your word a secret'**
   String get dontShowSecret;
 
   /// No description provided for @waitingForHost.
@@ -371,7 +368,7 @@ abstract class AppLocalizations {
   /// No description provided for @hostConfiguring.
   ///
   /// In en, this message translates to:
-  /// **'The host is configuring the game settings.'**
+  /// **'The host is setting up the game.'**
   String get hostConfiguring;
 
   /// No description provided for @waitingForHostAm.
@@ -395,7 +392,7 @@ abstract class AppLocalizations {
   /// No description provided for @pressToOpenSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Tap the card to see your secret word. Make sure no one is watching.'**
+  /// **'Tap to see your word. Make sure nobody is peeking.'**
   String get pressToOpenSubtitle;
 
   /// No description provided for @youAreSpy.
@@ -413,25 +410,25 @@ abstract class AppLocalizations {
   /// No description provided for @defaultRoomName.
   ///
   /// In en, this message translates to:
-  /// **'SECURE CHAMBER'**
+  /// **'GAME ROOM'**
   String get defaultRoomName;
 
   /// No description provided for @hostMission.
   ///
   /// In en, this message translates to:
-  /// **'Host Mission'**
+  /// **'Host a Game'**
   String get hostMission;
 
   /// No description provided for @broadcastingFrequency.
   ///
   /// In en, this message translates to:
-  /// **'Broadcasting mission frequency...'**
+  /// **'Room is open and waiting for players...'**
   String get broadcastingFrequency;
 
   /// No description provided for @initializeFrequency.
   ///
   /// In en, this message translates to:
-  /// **'Initialize secure frequency for your agents.'**
+  /// **'Set up a room for your friends to join.'**
   String get initializeFrequency;
 
   /// No description provided for @statusFailed.
@@ -443,7 +440,7 @@ abstract class AppLocalizations {
   /// No description provided for @statusBroadcasting.
   ///
   /// In en, this message translates to:
-  /// **'BROADCASTING'**
+  /// **'OPEN'**
   String get statusBroadcasting;
 
   /// No description provided for @statusStarting.
@@ -461,7 +458,7 @@ abstract class AppLocalizations {
   /// No description provided for @statusReadying.
   ///
   /// In en, this message translates to:
-  /// **'READYING...'**
+  /// **'GETTING READY...'**
   String get statusReadying;
 
   /// No description provided for @statusReady.
@@ -479,49 +476,49 @@ abstract class AppLocalizations {
   /// No description provided for @statusEncrypting.
   ///
   /// In en, this message translates to:
-  /// **'ENCRYPTING...'**
+  /// **'SETTING UP...'**
   String get statusEncrypting;
 
   /// No description provided for @missionBriefing.
   ///
   /// In en, this message translates to:
-  /// **'MISSION BRIEFING'**
+  /// **'ROOM SETUP'**
   String get missionBriefing;
 
   /// No description provided for @roomIdentifier.
   ///
   /// In en, this message translates to:
-  /// **'ROOM IDENTIFIER'**
+  /// **'ROOM NAME'**
   String get roomIdentifier;
 
   /// No description provided for @hostCodename.
   ///
   /// In en, this message translates to:
-  /// **'HOST CODENAME'**
+  /// **'YOUR NAME'**
   String get hostCodename;
 
   /// No description provided for @updateMissionIdentity.
   ///
   /// In en, this message translates to:
-  /// **'UPDATE MISSION IDENTITY'**
+  /// **'UPDATE ROOM'**
   String get updateMissionIdentity;
 
   /// No description provided for @initializeBroadcast.
   ///
   /// In en, this message translates to:
-  /// **'INITIALIZE BROADCAST'**
+  /// **'OPEN ROOM'**
   String get initializeBroadcast;
 
   /// No description provided for @missionParameters.
   ///
   /// In en, this message translates to:
-  /// **'MISSION PARAMETERS'**
+  /// **'GAME SETTINGS'**
   String get missionParameters;
 
   /// No description provided for @numberOfSpies.
   ///
   /// In en, this message translates to:
-  /// **'NUMBER OF SPIES'**
+  /// **'SPIES'**
   String get numberOfSpies;
 
   /// No description provided for @spyCountLabel.
@@ -569,25 +566,25 @@ abstract class AppLocalizations {
   /// No description provided for @discussionTimerDesc.
   ///
   /// In en, this message translates to:
-  /// **'Keep the pressure high'**
+  /// **'Keep the round moving'**
   String get discussionTimerDesc;
 
   /// No description provided for @secureFrequency.
   ///
   /// In en, this message translates to:
-  /// **'SECURE FREQUENCY'**
+  /// **'ROOM STATUS'**
   String get secureFrequency;
 
   /// No description provided for @localNetworkBroadcastActive.
   ///
   /// In en, this message translates to:
-  /// **'LOCAL NETWORK BROADCAST ACTIVE'**
+  /// **'ROOM IS OPEN ON LOCAL WI-FI'**
   String get localNetworkBroadcastActive;
 
   /// No description provided for @agentRoster.
   ///
   /// In en, this message translates to:
-  /// **'Agent Roster'**
+  /// **'Players'**
   String get agentRoster;
 
   /// No description provided for @youHost.
@@ -605,19 +602,25 @@ abstract class AppLocalizations {
   /// No description provided for @beginMission.
   ///
   /// In en, this message translates to:
-  /// **'BEGIN MISSION'**
+  /// **'START GAME'**
   String get beginMission;
 
   /// No description provided for @briefingRequirement.
   ///
   /// In en, this message translates to:
-  /// **'ALL AGENTS MUST BE BRIEFED BEFORE DEPLOYMENT'**
+  /// **'WAITING FOR EVERYONE TO BE READY'**
   String get briefingRequirement;
+
+  /// No description provided for @minPlayersRequirement.
+  ///
+  /// In en, this message translates to:
+  /// **'NEED AT LEAST 3 PLAYERS TO START ({count}/3)'**
+  String minPlayersRequirement(int count);
 
   /// No description provided for @discussionPhase.
   ///
   /// In en, this message translates to:
-  /// **'DISCUSSION PHASE'**
+  /// **'DISCUSSION'**
   String get discussionPhase;
 
   /// No description provided for @whoIsTheSpy.
@@ -629,19 +632,19 @@ abstract class AppLocalizations {
   /// No description provided for @liveSession.
   ///
   /// In en, this message translates to:
-  /// **'LIVE SESSION'**
+  /// **'LIVE'**
   String get liveSession;
 
   /// No description provided for @remainingTime.
   ///
   /// In en, this message translates to:
-  /// **'REMAINING TIME'**
+  /// **'TIME LEFT'**
   String get remainingTime;
 
   /// No description provided for @participants.
   ///
   /// In en, this message translates to:
-  /// **'PARTICIPANTS'**
+  /// **'PLAYERS'**
   String get participants;
 
   /// No description provided for @onlineCount.
@@ -665,37 +668,37 @@ abstract class AppLocalizations {
   /// No description provided for @waitingForOthers.
   ///
   /// In en, this message translates to:
-  /// **'Waiting for others to finish...'**
+  /// **'Waiting for everyone else...'**
   String get waitingForOthers;
 
   /// No description provided for @secretContinues.
   ///
   /// In en, this message translates to:
-  /// **'The secret continues...'**
+  /// **'Keep it a secret...'**
   String get secretContinues;
 
   /// No description provided for @trustNoOne.
   ///
   /// In en, this message translates to:
-  /// **'Trust no one! Verify their loyalty.'**
+  /// **'Watch closely—anyone could be the spy.'**
   String get trustNoOne;
 
   /// No description provided for @votingStatus.
   ///
   /// In en, this message translates to:
-  /// **'VOTING STATUS'**
+  /// **'VOTES'**
   String get votingStatus;
 
   /// No description provided for @playersVoting.
   ///
   /// In en, this message translates to:
-  /// **'Players are making their choices'**
+  /// **'Players are voting'**
   String get playersVoting;
 
   /// No description provided for @decisionInProgress.
   ///
   /// In en, this message translates to:
-  /// **'Decision in progress'**
+  /// **'Voting in progress'**
   String get decisionInProgress;
 
   /// No description provided for @votedSelected.
@@ -713,13 +716,13 @@ abstract class AppLocalizations {
   /// No description provided for @missionComplete.
   ///
   /// In en, this message translates to:
-  /// **'MISSION COMPLETE'**
+  /// **'GAME OVER'**
   String get missionComplete;
 
   /// No description provided for @truthRevealed.
   ///
   /// In en, this message translates to:
-  /// **'THE TRUTH IS KNOWN'**
+  /// **'ROUND RESULTS'**
   String get truthRevealed;
 
   /// No description provided for @spyLabel.
@@ -737,19 +740,19 @@ abstract class AppLocalizations {
   /// No description provided for @spyCaughtDesc.
   ///
   /// In en, this message translates to:
-  /// **'The spy has been identified by the citizens. Citizens voted correctly for {names}.'**
+  /// **'Spy caught! The group voted out {names}.'**
   String spyCaughtDesc(String names);
 
   /// No description provided for @spyEscapedDesc.
   ///
   /// In en, this message translates to:
-  /// **'The spy has escaped undetected. Citizens mistakenly voted for {name}.'**
+  /// **'The spy got away! The group voted out {name} by mistake.'**
   String spyEscapedDesc(String name);
 
   /// No description provided for @citizensWin.
   ///
   /// In en, this message translates to:
-  /// **'CITIZENS WIN!'**
+  /// **'PLAYERS WIN!'**
   String get citizensWin;
 
   /// No description provided for @spyWins.
@@ -761,13 +764,13 @@ abstract class AppLocalizations {
   /// No description provided for @justicePrevailed.
   ///
   /// In en, this message translates to:
-  /// **'Justice has prevailed'**
+  /// **'You caught the spy!'**
   String get justicePrevailed;
 
   /// No description provided for @missionFailed.
   ///
   /// In en, this message translates to:
-  /// **'Mission compromised'**
+  /// **'The spy fooled you!'**
   String get missionFailed;
 
   /// No description provided for @playAgain.
@@ -797,25 +800,25 @@ abstract class AppLocalizations {
   /// No description provided for @interceptingSignals.
   ///
   /// In en, this message translates to:
-  /// **'INTERCEPTING SIGNALS...'**
+  /// **'SEARCHING FOR GAMES...'**
   String get interceptingSignals;
 
   /// No description provided for @noRoomsLocated.
   ///
   /// In en, this message translates to:
-  /// **'NO ROOMS LOCATED'**
+  /// **'NO GAMES FOUND'**
   String get noRoomsLocated;
 
   /// No description provided for @ensureHostVisible.
   ///
   /// In en, this message translates to:
-  /// **'Ensure the Host is visible on your\nnetwork or local hotspot.'**
+  /// **'Make sure the host is on the same\nWi-Fi or hotspot.'**
   String get ensureHostVisible;
 
   /// No description provided for @readyToDeploy.
   ///
   /// In en, this message translates to:
-  /// **'SIGNAL STABLE • READY TO DEPLOY'**
+  /// **'CONNECTED • READY TO PLAY'**
   String get readyToDeploy;
 
   /// No description provided for @scanToJoin.
@@ -853,6 +856,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'OR'**
   String get orLabel;
+
+  /// No description provided for @roundResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ROUND RESULT'**
+  String get roundResultTitle;
+
+  /// No description provided for @playerEjected.
+  ///
+  /// In en, this message translates to:
+  /// **'EJECTED'**
+  String get playerEjected;
+
+  /// No description provided for @ejectedWasSpy.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was a SPY!'**
+  String ejectedWasSpy(String name);
+
+  /// No description provided for @ejectedWasInnocent.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was innocent.'**
+  String ejectedWasInnocent(String name);
+
+  /// No description provided for @noOneEjected.
+  ///
+  /// In en, this message translates to:
+  /// **'The vote was tied — no one was ejected.'**
+  String get noOneEjected;
+
+  /// No description provided for @spiesRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} spies still remain among you.'**
+  String spiesRemaining(int count);
+
+  /// No description provided for @continueToDiscussion.
+  ///
+  /// In en, this message translates to:
+  /// **'CONTINUE'**
+  String get continueToDiscussion;
+
+  /// No description provided for @seeFinalResult.
+  ///
+  /// In en, this message translates to:
+  /// **'SEE FINAL RESULT'**
+  String get seeFinalResult;
+
+  /// No description provided for @waitingForHostRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the host to continue...'**
+  String get waitingForHostRound;
+
+  /// No description provided for @youWereEjected.
+  ///
+  /// In en, this message translates to:
+  /// **'You were voted out. Hang tight and watch the rest of the round.'**
+  String get youWereEjected;
+
+  /// No description provided for @connectToPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'CONNECT TO PLAY'**
+  String get connectToPlay;
+
+  /// No description provided for @connectToPlaySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Host a game or join one from the Connect tab to play.'**
+  String get connectToPlaySubtitle;
 }
 
 class _AppLocalizationsDelegate

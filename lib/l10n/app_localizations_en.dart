@@ -19,7 +19,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appSubtitle =>
-      'Find the spy among you. Speak carefully, trust no one.';
+      'One of you is the spy. Choose your words carefully.';
 
   @override
   String get homeNav => 'HOME';
@@ -43,16 +43,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wins => 'Wins';
 
   @override
-  String get startMission => 'START MISSION';
+  String get startMission => 'START GAME';
 
   @override
-  String get preparePokerFace => 'PREPARE YOUR POKER FACE';
+  String get preparePokerFace => 'KEEP A STRAIGHT FACE';
 
   @override
   String get settingsTitle => 'Settings';
 
   @override
-  String get personalizeRitual => 'PERSONALIZE YOUR RITUAL';
+  String get personalizeRitual => 'GAME SETTINGS';
 
   @override
   String get gameplayAccessibility => 'GAMEPLAY & ACCESSIBILITY';
@@ -61,7 +61,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageLabel => 'Language';
 
   @override
-  String get englishSubtitle => 'Mission Language (English)';
+  String get englishSubtitle => 'English';
 
   @override
   String get amharicSubtitle => 'ባህላዊ ቋንቋ (አማርኛ)';
@@ -70,22 +70,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get soundEffects => 'Sound Effects';
 
   @override
-  String get soundEffectsSubtitle => 'Immersive ritual sounds';
+  String get soundEffectsSubtitle => 'Game sound effects';
 
   @override
   String get hapticFeedback => 'Haptic Feedback';
 
   @override
-  String get hapticFeedbackSubtitle => 'Tactile tension cues';
+  String get hapticFeedbackSubtitle => 'Vibrate on taps and alerts';
 
   @override
   String get gameTimer => 'Game Timer';
 
   @override
-  String get gameTimerSubtitle => 'Visible countdown during play';
+  String get gameTimerSubtitle => 'Show countdown timer';
 
   @override
-  String get knowledgeBase => 'KNOWLEDGE BASE';
+  String get knowledgeBase => 'HELP & INFO';
 
   @override
   String get credits => 'Credits';
@@ -94,42 +94,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutDevelopers => 'About the Developers';
 
   @override
-  String get ritualContinues => 'THE RITUAL CONTINUES';
+  String get ritualContinues => 'YOUR PROGRESS';
 
   @override
   String get ritualContinuesSubtitle =>
-      'Your progress is automatically saved to the Vault. Level up your rank to unlock exclusive traditional avatars and hidden word packs.';
+      'Your stats are saved automatically. Keep playing to unlock new avatars and word packs.';
 
   @override
-  String get abortMission => 'ABORT MISSION';
+  String get abortMission => 'LEAVE GAME';
 
   @override
-  String get agentProfile => 'AGENT PROFILE';
+  String get agentProfile => 'YOUR PROFILE';
 
   @override
-  String get codename => 'CODENAME';
+  String get codename => 'NICKNAME';
 
   @override
-  String get identifyYourself => 'IDENTIFY YOURSELF...';
+  String get identifyYourself => 'ENTER YOUR NAME...';
 
   @override
   String get connectedHostWaiting =>
-      'Connected! Waiting for the host to start the game...';
+      'Connected! Waiting for the host to start...';
 
   @override
   String get connectivityInfo =>
-      'Ensure all players are connected to the same WiFi network or mobile hotspot to discover nearby games instantly.';
+      'Make sure everyone is on the same Wi-Fi or mobile hotspot to find nearby games.';
 
   @override
-  String get connectivityInfoPart1 =>
-      'Ensure all players are connected to the ';
+  String get connectivityInfoPart1 => 'Make sure everyone is on the ';
 
   @override
-  String get connectivityInfoPart2 => 'same WiFi network';
+  String get connectivityInfoPart2 => 'same Wi-Fi';
 
   @override
   String get connectivityInfoPart3 =>
-      ' or mobile hotspot to discover nearby games instantly.';
+      ' or mobile hotspot to find nearby games.';
 
   @override
   String get playerIdLabel => 'PLAYER ID';
@@ -138,7 +137,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get secretWord => 'SECRET WORD';
 
   @override
-  String get secretWordReveal => 'SECRET WORD REVEAL';
+  String get secretWordReveal => 'YOUR SECRET WORD';
 
   @override
   String playerReadyStatus(int count, int total) {
@@ -146,13 +145,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dontShowSecret => 'Don\'t show your secret word to anyone';
+  String get dontShowSecret => 'Keep your word a secret';
 
   @override
   String get waitingForHost => 'WAITING FOR HOST...';
 
   @override
-  String get hostConfiguring => 'The host is configuring the game settings.';
+  String get hostConfiguring => 'The host is setting up the game.';
 
   @override
   String get waitingForHostAm => 'Waiting for host...';
@@ -165,7 +164,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pressToOpenSubtitle =>
-      'Tap the card to see your secret word. Make sure no one is watching.';
+      'Tap to see your word. Make sure nobody is peeking.';
 
   @override
   String get youAreSpy => 'YOU ARE THE SPY!';
@@ -174,23 +173,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get secretWordLabel => 'SECRET WORD';
 
   @override
-  String get defaultRoomName => 'SECURE CHAMBER';
+  String get defaultRoomName => 'GAME ROOM';
 
   @override
-  String get hostMission => 'Host Mission';
+  String get hostMission => 'Host a Game';
 
   @override
-  String get broadcastingFrequency => 'Broadcasting mission frequency...';
+  String get broadcastingFrequency => 'Room is open and waiting for players...';
 
   @override
-  String get initializeFrequency =>
-      'Initialize secure frequency for your agents.';
+  String get initializeFrequency => 'Set up a room for your friends to join.';
 
   @override
   String get statusFailed => 'FAILED';
 
   @override
-  String get statusBroadcasting => 'BROADCASTING';
+  String get statusBroadcasting => 'OPEN';
 
   @override
   String get statusStarting => 'STARTING...';
@@ -199,7 +197,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusOffline => 'OFFLINE';
 
   @override
-  String get statusReadying => 'READYING...';
+  String get statusReadying => 'GETTING READY...';
 
   @override
   String get statusReady => 'READY';
@@ -208,28 +206,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusJoined => 'JOINED';
 
   @override
-  String get statusEncrypting => 'ENCRYPTING...';
+  String get statusEncrypting => 'SETTING UP...';
 
   @override
-  String get missionBriefing => 'MISSION BRIEFING';
+  String get missionBriefing => 'ROOM SETUP';
 
   @override
-  String get roomIdentifier => 'ROOM IDENTIFIER';
+  String get roomIdentifier => 'ROOM NAME';
 
   @override
-  String get hostCodename => 'HOST CODENAME';
+  String get hostCodename => 'YOUR NAME';
 
   @override
-  String get updateMissionIdentity => 'UPDATE MISSION IDENTITY';
+  String get updateMissionIdentity => 'UPDATE ROOM';
 
   @override
-  String get initializeBroadcast => 'INITIALIZE BROADCAST';
+  String get initializeBroadcast => 'OPEN ROOM';
 
   @override
-  String get missionParameters => 'MISSION PARAMETERS';
+  String get missionParameters => 'GAME SETTINGS';
 
   @override
-  String get numberOfSpies => 'NUMBER OF SPIES';
+  String get numberOfSpies => 'SPIES';
 
   @override
   String spyCountLabel(int count) {
@@ -261,16 +259,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get discussionTimer => '60s Discussion Timer';
 
   @override
-  String get discussionTimerDesc => 'Keep the pressure high';
+  String get discussionTimerDesc => 'Keep the round moving';
 
   @override
-  String get secureFrequency => 'SECURE FREQUENCY';
+  String get secureFrequency => 'ROOM STATUS';
 
   @override
-  String get localNetworkBroadcastActive => 'LOCAL NETWORK BROADCAST ACTIVE';
+  String get localNetworkBroadcastActive => 'ROOM IS OPEN ON LOCAL WI-FI';
 
   @override
-  String get agentRoster => 'Agent Roster';
+  String get agentRoster => 'Players';
 
   @override
   String get youHost => 'You (Host)';
@@ -279,26 +277,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get badgeHost => 'HOST';
 
   @override
-  String get beginMission => 'BEGIN MISSION';
+  String get beginMission => 'START GAME';
 
   @override
-  String get briefingRequirement =>
-      'ALL AGENTS MUST BE BRIEFED BEFORE DEPLOYMENT';
+  String get briefingRequirement => 'WAITING FOR EVERYONE TO BE READY';
 
   @override
-  String get discussionPhase => 'DISCUSSION PHASE';
+  String minPlayersRequirement(int count) {
+    return 'NEED AT LEAST 3 PLAYERS TO START ($count/3)';
+  }
+
+  @override
+  String get discussionPhase => 'DISCUSSION';
 
   @override
   String get whoIsTheSpy => 'Who is the Spy?';
 
   @override
-  String get liveSession => 'LIVE SESSION';
+  String get liveSession => 'LIVE';
 
   @override
-  String get remainingTime => 'REMAINING TIME';
+  String get remainingTime => 'TIME LEFT';
 
   @override
-  String get participants => 'PARTICIPANTS';
+  String get participants => 'PLAYERS';
 
   @override
   String onlineCount(int count) {
@@ -312,22 +314,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tapToSeeWord => 'TAP TO SEE WORD';
 
   @override
-  String get waitingForOthers => 'Waiting for others to finish...';
+  String get waitingForOthers => 'Waiting for everyone else...';
 
   @override
-  String get secretContinues => 'The secret continues...';
+  String get secretContinues => 'Keep it a secret...';
 
   @override
-  String get trustNoOne => 'Trust no one! Verify their loyalty.';
+  String get trustNoOne => 'Watch closely—anyone could be the spy.';
 
   @override
-  String get votingStatus => 'VOTING STATUS';
+  String get votingStatus => 'VOTES';
 
   @override
-  String get playersVoting => 'Players are making their choices';
+  String get playersVoting => 'Players are voting';
 
   @override
-  String get decisionInProgress => 'Decision in progress';
+  String get decisionInProgress => 'Voting in progress';
 
   @override
   String get votedSelected => 'Selected';
@@ -336,10 +338,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get votedSelect => 'Select';
 
   @override
-  String get missionComplete => 'MISSION COMPLETE';
+  String get missionComplete => 'GAME OVER';
 
   @override
-  String get truthRevealed => 'THE TRUTH IS KNOWN';
+  String get truthRevealed => 'ROUND RESULTS';
 
   @override
   String get spyLabel => 'THE SPY!';
@@ -349,25 +351,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String spyCaughtDesc(String names) {
-    return 'The spy has been identified by the citizens. Citizens voted correctly for $names.';
+    return 'Spy caught! The group voted out $names.';
   }
 
   @override
   String spyEscapedDesc(String name) {
-    return 'The spy has escaped undetected. Citizens mistakenly voted for $name.';
+    return 'The spy got away! The group voted out $name by mistake.';
   }
 
   @override
-  String get citizensWin => 'CITIZENS WIN!';
+  String get citizensWin => 'PLAYERS WIN!';
 
   @override
   String get spyWins => 'SPY WINS!';
 
   @override
-  String get justicePrevailed => 'Justice has prevailed';
+  String get justicePrevailed => 'You caught the spy!';
 
   @override
-  String get missionFailed => 'Mission compromised';
+  String get missionFailed => 'The spy fooled you!';
 
   @override
   String get playAgain => 'PLAY AGAIN';
@@ -382,17 +384,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get autoScanning => 'Auto-scanning';
 
   @override
-  String get interceptingSignals => 'INTERCEPTING SIGNALS...';
+  String get interceptingSignals => 'SEARCHING FOR GAMES...';
 
   @override
-  String get noRoomsLocated => 'NO ROOMS LOCATED';
+  String get noRoomsLocated => 'NO GAMES FOUND';
 
   @override
   String get ensureHostVisible =>
-      'Ensure the Host is visible on your\nnetwork or local hotspot.';
+      'Make sure the host is on the same\nWi-Fi or hotspot.';
 
   @override
-  String get readyToDeploy => 'SIGNAL STABLE • READY TO DEPLOY';
+  String get readyToDeploy => 'CONNECTED • READY TO PLAY';
 
   @override
   String get scanToJoin => 'SCAN TO JOIN';
@@ -412,4 +414,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orLabel => 'OR';
+
+  @override
+  String get roundResultTitle => 'ROUND RESULT';
+
+  @override
+  String get playerEjected => 'EJECTED';
+
+  @override
+  String ejectedWasSpy(String name) {
+    return '$name was a SPY!';
+  }
+
+  @override
+  String ejectedWasInnocent(String name) {
+    return '$name was innocent.';
+  }
+
+  @override
+  String get noOneEjected => 'The vote was tied — no one was ejected.';
+
+  @override
+  String spiesRemaining(int count) {
+    return '$count spies still remain among you.';
+  }
+
+  @override
+  String get continueToDiscussion => 'CONTINUE';
+
+  @override
+  String get seeFinalResult => 'SEE FINAL RESULT';
+
+  @override
+  String get waitingForHostRound => 'Waiting for the host to continue...';
+
+  @override
+  String get youWereEjected =>
+      'You were voted out. Hang tight and watch the rest of the round.';
+
+  @override
+  String get connectToPlay => 'CONNECT TO PLAY';
+
+  @override
+  String get connectToPlaySubtitle =>
+      'Host a game or join one from the Connect tab to play.';
 }

@@ -97,6 +97,12 @@
   "badgeHost": "አስተናጋጅ",
   "beginMission": "ተልዕኮውን ጀምር",
   "briefingRequirement": "ሁሉም ተጫዋቾች ከመጀመሩ በፊት መመሪያ ማግኘት አለባቸው",
+  "minPlayersRequirement": "ለመጀመር ቢያንስ 3 ተጫዋቾች ያስፈልጋሉ ({count}/3)",
+  "@minPlayersRequirement": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
   "discussionPhase": "የውይይት ምዕራፍ",
   "whoIsTheSpy": "ሰላዩ ማነው?",
   "liveSession": "የቀጥታ ስብሰባ",
@@ -151,5 +157,32 @@
   "scanQrSubtitle": "ካሜራዎን ወደ አስተናጋጁ QR ኮድ ያቅኑ",
   "qrInvalidFormat": "ትክክለኛ ያልሆነ QR ኮድ — የ Hidden Word ክፍል ኮድ ስካን ያድርጉ",
   "qrConnecting": "ወደ ክፍሉ በማገናኘት ላይ...",
-  "orLabel": "ወይም"
+  "orLabel": "ወይም",
+  "roundResultTitle": "የዙር ውጤት",
+  "playerEjected": "ተባሯል",
+  "ejectedWasSpy": "{name} ሰላይ ነበር!",
+  "@ejectedWasSpy": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "ejectedWasInnocent": "{name} ንፁህ ነበር።",
+  "@ejectedWasInnocent": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "noOneEjected": "ድምፁ እኩል ሆኗል — ማንም አልተባረረም።",
+  "spiesRemaining": "{count} ሰላዮች አሁንም በመካከላችሁ አሉ።",
+  "@spiesRemaining": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "continueToDiscussion": "ቀጥል",
+  "seeFinalResult": "የመጨረሻውን ውጤት ይመልከቱ",
+  "waitingForHostRound": "አስተናጋጁ እስኪቀጥል በመጠበቅ ላይ...",
+  "youWereEjected": "ድምፅ ተሰጥቶብህ ወጥተሃል። የተቀረውን ተመልከት።",
+  "connectToPlay": "ለመጫወት ይገናኙ",
+  "connectToPlaySubtitle": "ጨዋታ ለመጀመር ከ Connect ትር ክፍል ያስተናግዱ ወይም ይቀላቀሉ።"
 }

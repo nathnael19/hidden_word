@@ -280,6 +280,11 @@ class AppLocalizationsAm extends AppLocalizations {
   String get briefingRequirement => 'ሁሉም ተጫዋቾች ከመጀመሩ በፊት መመሪያ ማግኘት አለባቸው';
 
   @override
+  String minPlayersRequirement(int count) {
+    return 'ለመጀመር ቢያንስ 3 ተጫዋቾች ያስፈልጋሉ ($count/3)';
+  }
+
+  @override
   String get discussionPhase => 'የውይይት ምዕራፍ';
 
   @override
@@ -406,4 +411,47 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get orLabel => 'ወይም';
+
+  @override
+  String get roundResultTitle => 'የዙር ውጤት';
+
+  @override
+  String get playerEjected => 'ተባሯል';
+
+  @override
+  String ejectedWasSpy(String name) {
+    return '$name ሰላይ ነበር!';
+  }
+
+  @override
+  String ejectedWasInnocent(String name) {
+    return '$name ንፁህ ነበር።';
+  }
+
+  @override
+  String get noOneEjected => 'ድምፁ እኩል ሆኗል — ማንም አልተባረረም።';
+
+  @override
+  String spiesRemaining(int count) {
+    return '$count ሰላዮች አሁንም በመካከላችሁ አሉ።';
+  }
+
+  @override
+  String get continueToDiscussion => 'ቀጥል';
+
+  @override
+  String get seeFinalResult => 'የመጨረሻውን ውጤት ይመልከቱ';
+
+  @override
+  String get waitingForHostRound => 'አስተናጋጁ እስኪቀጥል በመጠበቅ ላይ...';
+
+  @override
+  String get youWereEjected => 'ድምፅ ተሰጥቶብህ ወጥተሃል። የተቀረውን ተመልከት።';
+
+  @override
+  String get connectToPlay => 'ለመጫወት ይገናኙ';
+
+  @override
+  String get connectToPlaySubtitle =>
+      'ጨዋታ ለመጀመር ከ Connect ትር ክፍል ያስተናግዱ ወይም ይቀላቀሉ።';
 }
